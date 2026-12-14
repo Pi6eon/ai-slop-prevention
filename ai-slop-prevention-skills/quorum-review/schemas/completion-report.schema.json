@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ai-slop-prevention/completion-report.schema.json",
+  "title": "Completion report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["task_id", "status", "summary", "deliverables", "verification", "next_actions"],
+  "properties": {
+    "task_id": { "type": "string", "minLength": 1 },
+    "status": {
+      "enum": ["COMPLETED", "BLOCKED", "REVISION_REQUIRED", "REJECTED", "ESCALATED"]
+    },
+    "summary": { "type": "string", "minLength": 1 },
+    "deliverables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "status"],
+        "properties": {
+          "name": { "type": "string" },
+          "status": { "enum": ["DELIVERED", "PARTIAL", "NOT_DELIVERED"] },
+          "evidence": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["self_review", "independent_review"],
+      "properties": {
+        "self_review": { "enum": ["PASS", "FAIL", "NOT_PERFORMED"] },
+        "independent_review": { "enum": ["PASS", "CONDITIONAL_PASS", "FAIL", "NOT_REQUIRED", "NOT_PERFORMED"] },
+        "quorum": { "enum": ["3-0", "2-1", "1-2", "0-3", "NOT_RUN"] },
+        "critical_fail_open": { "type": "boolean" },
+        "evidence": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "dissent": { "type": "array", "items": { "type": "string" } },
+    "limitations": { "type": "array", "items": { "type": "string" } },
+    "next_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["action", "owner"],
+        "properties": {
+          "action": { "type": "string" },
+          "owner": { "type": "string" }
+        }
+      }
+    }
+  }
+}

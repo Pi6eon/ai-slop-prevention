@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/ai-slop-prevention/review-result.schema.json",
+  "title": "Review result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["review_id", "task_id", "reviewer_id", "role", "verdict", "claims", "evidence_reviewed", "saw_other_reviews"],
+  "properties": {
+    "review_id": { "type": "string", "minLength": 1 },
+    "task_id": { "type": "string", "minLength": 1 },
+    "reviewer_id": { "type": "string", "minLength": 1 },
+    "role": { "enum": ["FACT", "COMPLETENESS", "RED_TEAM", "HUMAN"] },
+    "model": { "type": ["string", "null"] },
+    "saw_other_reviews": { "type": "boolean" },
+    "verdict": { "enum": ["PASS", "FAIL", "ABSTAIN"] },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim_id", "verdict", "severity", "evidence"],
+        "properties": {
+          "claim_id": { "type": "string", "minLength": 1 },
+          "verdict": { "enum": ["PASS", "FAIL", "UNCERTAIN"] },
+          "severity": { "enum": ["CRITICAL", "MAJOR", "MINOR", "NONE"] },
+          "evidence": { "type": "string", "minLength": 1 },
+          "smallest_fix": { "type": "string" },
+          "hard_fail": { "type": "boolean" }
+        }
+      }
+    },
+    "counterargument": { "type": "string" },
+    "evidence_reviewed": { "type": "array", "items": { "type": "string" } },
+    "limitations": { "type": "array", "items": { "type": "string" } }
+  }
+}
