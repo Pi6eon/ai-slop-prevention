@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discovery Journal — Serendipitous Innovation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased">
+  <div class="max-w-4xl mx-auto px-4 py-8">
+    <header class="pb-6 border-b border-slate-800">
+      <h1 class="text-2xl font-bold text-white">Discovery Journal</h1>
+      <p class="text-slate-400 text-sm mt-1">Accident &rarr; New Fact &rarr; New Innovation. Log surprising AI interactions in seconds.</p>
+    </header>
+    <main class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+      <form id="f" class="space-y-4 bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <select id="t" class="w-full rounded-xl bg-slate-950 border border-slate-800 text-sm px-3 py-2">
+          <option>Unexpected Output</option>
+          <option>Constraint Friction</option>
+          <option>Cross-Domain Spillover</option>
+          <option>Productive Error</option>
+          <option>Conspicuous Omission</option>
+        </select>
+        <textarea id="o" rows="2" placeholder="Observation (Accident)..." class="w-full rounded-xl bg-slate-950 border border-slate-800 text-sm px-3 py-2"></textarea>
+        <textarea id="n" rows="2" placeholder="New Fact..." class="w-full rounded-xl bg-slate-950 border border-slate-800 text-sm px-3 py-2"></textarea>
+        <textarea id="i" rows="2" placeholder="New Innovation..." class="w-full rounded-xl bg-slate-950 border border-slate-800 text-sm px-3 py-2"></textarea>
+        <textarea id="p" rows="2" placeholder="Next Prompt to Test..." class="w-full rounded-xl bg-slate-950 border border-slate-800 text-sm px-3 py-2"></textarea>
+        <button id="c" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-sm font-semibold">Copy Markdown</button>
+      </form>
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5">
+        <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Live Markdown Preview</h2>
+        <pre id="out" class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs text-slate-300 whitespace-pre-wrap font-mono"></pre>
+      </div>
+    </main>
+  </div>
+  <script>
+    const ids = ['t','o','n','i','p'].map(id => document.getElementById(id));
+    const out = document.getElementById('out');
+    function update() {
+      const [t,o,n,i,p] = ids.map(el => el.value.trim() || '...');
+      out.textContent = `> ### Serendipity Log\n> - **Trigger:** *${t}*\n> - **Observation (Accident):** ${o}\n> - **New Fact:** ${n}\n> - **New Innovation:** ${i}\n> - **Next Prompt to Test:** ${p}`;
+    }
+    ids.forEach(el => el.addEventListener('input', update));
+    document.getElementById('c').addEventListener('click', () => {
+      const ta = document.createElement('textarea');
+      ta.value = out.textContent;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    });
+    update();
+  </script>
+</body>
+</html>

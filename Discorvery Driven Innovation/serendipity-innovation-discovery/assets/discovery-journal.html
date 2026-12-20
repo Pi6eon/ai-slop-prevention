@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Discovery Journal</title>
+<meta name="claude:search" content="A lightweight journal for logging surprising discoveries from AI conversations. Paste a discovery block to auto-fill observed, fact, why, innovation, smallest test, check needed and confidence, then save, track status and copy everything as markdown. Works like a lab notebook or idea log.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf9f6;--fg:#1f1d1a;--mut:#6b675f;--card:#fff;--line:#e4e0d8;--acc:#b4531f;--accfg:#fff;--ok:#2f7d4f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171614;--fg:#efece6;--mut:#a39f95;--card:#211f1c;--line:#34312c;--acc:#e07b45;--accfg:#1a0f08;--ok:#6cc28a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#171614;--fg:#efece6;--mut:#a39f95;--card:#211f1c;--line:#34312c;--acc:#e07b45;--accfg:#1a0f08;--ok:#6cc28a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:14px}
+.tabs{display:flex;gap:8px;margin-bottom:14px}
+button,select,input,textarea{font:inherit;color:inherit}
+.tab,.chip,.btn{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;cursor:pointer}
+.tab[aria-pressed="true"],.chip[aria-pressed="true"]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.btn.pri{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+.btn.warn{border-color:#c0392b;color:#c0392b}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+label small{font-weight:400;color:var(--mut)}
+input,select,textarea{width:100%;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px}
+textarea{min-height:64px;resize:vertical}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.msg{min-height:20px;font-size:14px;color:var(--ok);margin:8px 0}
+.msg.err{color:#c0392b}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;font-size:12px;color:var(--mut)}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 8px}
+.card h3{margin:0;font-size:17px}
+.card dl{margin:8px 0 0}.card dt{font-size:12px;font-weight:700;color:var(--mut);margin-top:8px}.card dd{margin:0;white-space:pre-wrap}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<h1>Discovery Journal</h1>
+<p class="sub">Log a surprising AI moment while it is fresh. Observed first, then the rest.</p>
+<div class="tabs"><button class="tab" id="tNew" aria-pressed="true">New entry</button><button class="tab" id="tJ" aria-pressed="false">Journal (<span id="cnt">0</span>)</button></div>
+<div class="msg err" id="warn" hidden>Saving isn’t available here, so entries last only until you close this page. Use Copy all to keep them.</div>
+
+<section id="vNew">
+ <div class="box">
+  <label for="paste">Paste a discovery block <small>(optional, auto-fills the fields)</small></label>
+  <textarea id="paste" placeholder="- Observed: …&#10;- Fact: …&#10;- Why: …"></textarea>
+  <div class="actions"><button class="btn pri" id="parse">Auto-fill</button></div>
+ </div>
+ <label for="title">Title</label><input id="title" placeholder="A few words">
+ <div class="row"><div><label for="signal">Signal type</label><select id="signal"></select></div><div><label for="surprise">Surprise (1–5)</label><select id="surprise"></select></div></div>
+ <label for="observed">Observed <small>(literal, one sentence)</small></label><textarea id="observed"></textarea>
+ <label for="fact">Fact <small>(verified source or “hypothesis”)</small></label><textarea id="fact"></textarea>
+ <label for="why">Why <small>(mechanism)</small></label><textarea id="why"></textarea>
+ <label for="innovation">Innovation</label><textarea id="innovation"></textarea>
+ <label for="test">Smallest test</label><textarea id="test"></textarea>
+ <label for="check">Check needed from you</label><textarea id="check"></textarea>
+ <label for="confidence">Confidence</label><select id="confidence"><option>low</option><option>medium</option><option>high</option></select>
+ <div class="msg" id="msg" role="status"></div>
+ <div class="actions"><button class="btn pri" id="save">Save entry</button><button class="btn" id="clear">Clear form</button></div>
+</section>
+
+<section id="vJ" hidden>
+ <div class="filters" id="filters"></div>
+ <div id="list"></div>
+ <div class="actions"><button class="btn" id="exp">Copy all as markdown</button></div>
+ <div class="msg" id="emsg" role="status"></div>
+ <textarea id="out" hidden readonly style="min-height:160px"></textarea>
+</section>
+</main>
+<script>
+const KEY="discovery-journal-v1";
+const SIG=["Surprise","Absence","Outlier","Repetition","Friction","Mismatch","Echo","Too clean"];
+const ST=["Idea","Testing","Confirmed","Dropped"];
+const F=["observed","fact","why","innovation","test","check"];
+const LAB={observed:"Observed",fact:"Fact",why:"Why",innovation:"Innovation",test:"Smallest test",check:"Check needed from you"};
+let entries=[],canSave=true,filter="All",confirmId=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function load(){try{const r=localStorage.getItem(KEY);entries=r?JSON.parse(r):[];if(!Array.isArray(entries))entries=[]}catch(e){entries=[];canSave=false;$("warn").hidden=false}}
+function persist(){if(!canSave)return;try{localStorage.setItem(KEY,JSON.stringify(entries))}catch(e){canSave=false;$("warn").hidden=false}}
+function setMsg(t,err){const m=$("msg");m.textContent=t;m.className="msg"+(err?" err":"")}
+function fill(){$("signal").innerHTML=SIG.map(s=>"<option>"+s+"</option>").join("");$("surprise").innerHTML=[3,1,2,4,5].map(n=>"<option>"+n+"</option>").join("")}
+function parse(text){
+ const re=/^[\s\-*•]*\**\s*(Observed|Accident|Fact|Why|Innovation|Smallest test|Check needed(?: from you)?|Confidence)\s*\**\s*:\s*\**\s*(.*)$/i;
+ const map={observed:"observed",accident:"observed",fact:"fact",why:"why",innovation:"innovation","smallest test":"test","check needed":"check","check needed from you":"check",confidence:"confidence"};
+ const out={};let cur=null;
+ text.split(/\r?\n/).forEach(line=>{const m=line.match(re);
+  if(m){cur=map[m[1].toLowerCase()];out[cur]=m[2].trim()}
+  else if(cur&&line.trim()&&!/^\**discovery\**$/i.test(line.trim())){out[cur]+=" "+line.trim()}});
+ return out}
+function autofill(){
+ const r=parse($("paste").value);let n=0;
+ F.forEach(k=>{if(r[k]){$(k).value=r[k];n++}});
+ if(r.confidence){const c=r.confidence.toLowerCase();["low","medium","high"].forEach(v=>{if(c.indexOf(v)===0){$("confidence").value=v;n++}})}
+ if(!$("title").value&&r.observed)$("title").value=r.observed.split(/[.!?]/)[0].slice(0,60);
+ setMsg(n?"Filled "+n+" field"+(n>1?"s":"")+". Review, then save.":"No labeled fields found. Check the pasted text.",!n)}
+function clearForm(){F.concat(["title","paste"]).forEach(k=>$(k).value="");$("signal").selectedIndex=0;$("surprise").value="3";$("confidence").value="low";setMsg("")}
+function saveEntry(){
+ if(!$("observed").value.trim()){setMsg("Write what you observed first. One literal sentence is enough.",true);return}
+ const e={id:Date.now().toString(36),date:new Date().toLocaleDateString("en-CA"),title:$("title").value.trim()||"Untitled discovery",signal:$("signal").value,surprise:$("surprise").value,confidence:$("confidence").value,status:"Idea",result:""};
+ F.forEach(k=>e[k]=$(k).value.trim());
+ entries.unshift(e);persist();clearForm();setMsg("Saved to your journal.");count()}
+function count(){$("cnt").textContent=entries.length}
+function md(e){
+ let s="## "+e.title+"\n\n- Date: "+e.date+"\n- Signal type: "+e.signal+"\n- Surprise (1–5): "+e.surprise+"\n\n**Discovery**\n";
+ F.forEach(k=>{s+="- "+LAB[k]+": "+(e[k]||"")+"\n"});
+ return s+"- Confidence: "+e.confidence+"\n\n**Follow-up**\n- Status: "+e.status+"\n- Test result: "+(e.result||"")+"\n"}
+function renderJ(){
+ $("filters").innerHTML=["All"].concat(ST).map(s=>'<button class="chip" data-f="'+s+'" aria-pressed="'+(filter===s)+'">'+s+"</button>").join("");
+ const shown=entries.filter(e=>filter==="All"||e.status===filter);
+ $("list").innerHTML=shown.length?shown.map(e=>{
+  let d="";F.forEach(k=>{if(e[k])d+="<dt>"+LAB[k]+"</dt><dd>"+esc(e[k])+"</dd>"});
+  return '<div class="box card"><h3>'+esc(e.title)+'</h3><div class="meta"><span class="tag">'+esc(e.date)+'</span><span class="tag">'+esc(e.signal)+'</span><span class="tag">Surprise '+esc(e.surprise)+'</span><span class="tag">Confidence: '+esc(e.confidence)+"</span></div><dl>"+d+"</dl>"
+  +'<label>Status</label><select data-a="status" data-id="'+e.id+'">'+ST.map(s=>"<option"+(s===e.status?" selected":"")+">"+s+"</option>").join("")+"</select>"
+  +'<label>Test result</label><input data-a="result" data-id="'+e.id+'" value="'+esc(e.result)+'" placeholder="What happened when you tried it?">'
+  +'<div class="actions"><button class="btn'+(confirmId===e.id?" warn":"")+'" data-a="del" data-id="'+e.id+'">'+(confirmId===e.id?"Tap again to delete":"Delete")+"</button></div></div>"}).join(""):'<p class="sub">Nothing here yet.</p>'}
+function show(v){$("vNew").hidden=v!=="new";$("vJ").hidden=v!=="j";$("tNew").setAttribute("aria-pressed",v==="new");$("tJ").setAttribute("aria-pressed",v==="j");if(v==="j")renderJ()}
+async function copyAll(){
+ const t=entries.map(md).join("\n---\n\n");const o=$("out"),m=$("emsg");
+ if(!t){m.textContent="Nothing to copy yet.";return}
+ o.hidden=false;o.value=t;o.select();
+ try{await navigator.clipboard.writeText(t);m.textContent="Copied "+entries.length+" entries."}
+ catch(e){try{document.execCommand("copy");m.textContent="Copied "+entries.length+" entries."}catch(e2){m.textContent="Select the text below and copy it manually."}}}
+$("tNew").onclick=()=>show("new");$("tJ").onclick=()=>show("j");
+$("parse").onclick=autofill;$("save").onclick=saveEntry;$("clear").onclick=clearForm;$("exp").onclick=copyAll;
+$("filters").onclick=ev=>{const f=ev.target.dataset.f;if(f){filter=f;renderJ()}};
+$("list").onclick=ev=>{const b=ev.target.closest('[data-a="del"]');if(!b)return;const id=b.dataset.id;
+ if(confirmId===id){entries=entries.filter(e=>e.id!==id);confirmId=null;persist();count()}else{confirmId=id}renderJ()};
+$("list").onchange=ev=>{const a=ev.target.dataset.a,id=ev.target.dataset.id;if(!a)return;
+ const e=entries.find(x=>x.id===id);if(!e)return;e[a]=ev.target.value;persist();if(a==="status"&&filter!=="All")renderJ()};
+load();fill();count();
+</script>
+</body>
+</html>
