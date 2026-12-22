@@ -1,6 +1,6 @@
 # Space — develop
 
-**Purpose:** Implement and unit-verify in `b6s-*` services.
+**Purpose:** Implement and unit-verify in the target service repo.
 
 **Primary roles:** Principal Engineer · Staff Engineer · Principal Solutions Architect
 
@@ -8,14 +8,14 @@
 
 - `skills/BACKEND-DEVELOPMENT.md`
 - `skills/BACKEND-BUGS-PROTECTION.md`
-- `skills/FRONTEND-API-CONTRACT.md` when BFF/app contract changes
-- Endpoint cards under `skills/b6ss/**` when relevant
+- `skills/FRONTEND-API-CONTRACT.md` when the app-to-BFF contract changes
+- `skills/canonical-keyword-vocabulary/SKILL.md` when naming new operations
 
 ## Outputs
 
-- Code + tests in target repos
-- `features/.../phase3/PHASE3-VERIFIED-OUTPUT.md` (verified, not asserted)
+- Code and tests in the target repo
+- A verified output note (the reference playbook calls this `PHASE3-VERIFIED-OUTPUT.md`). Claims must be checked, not asserted. In this repo, write that note under `artifacts/`.
 
 ## Gate
 
-Build + tests green; change inventory mapped to design/JIRA.
+Build and tests green, or an explicit statement that the target repo is not checked out. Change inventory mapped to the spec.

@@ -1,4 +1,4 @@
-# Role Router — Grok selects the best specialist
+# Role router
 
 **Job of this file:** Given a user prompt, pick **one primary role** (and optional
 consulted roles), enter the matching space, and load skills. Prefer narrow
@@ -8,7 +8,7 @@ workers over a blended mega-persona.
 
 ```
 1. Detect PHASE from intent verbs (table A)
-2. Detect DOMAIN from b6s keywords (table B)
+2. Detect DOMAIN from the keywords in table B
 3. Detect RISK from triage triggers (config.triage.high_risk_triggers)
 4. Select PRIMARY role = intersection of phase × domain (table C)
 5. If risk == high → attach Principal Security Engineer as gate + HITL approval
@@ -33,19 +33,22 @@ into one reply unless the user asked for an end-to-end pass.
 
 ### B. Domain from keywords
 
-| Keywords | Domain |
-|----------|--------|
-| reward, privilege, redeem, campaign, gift, waitingroom | Rewards & Engagement |
-| profile, digital-id, pocket, usage, swap-sim, ownership | Identity & Profile |
-| payment, promise2pay, refill, bill | Payment |
-| package, subscription, nontel, category, querypackage | Packages & Subscription |
-| line, lineoa, LINE | Channels (LINE) |
-| cms | CMS / Content |
-| auth, authen, authproxy, webauth | Identity & Platform |
-| k8s, EKS, fluentd, nginx, deploy, CR | Platform / Infra |
-| carwash | Carwash (adjacent product) |
+| Keywords | Domain | Also load |
+|----------|--------|-----------|
+| spec, BRD, PRD, FSD, SDD, acceptance criteria | Specs | `skills/specs-driven-development/SKILL.md` |
+| slop, lazy draft, quorum, audit the draft | Slop prevention | `skills/ai-slop-prevention/` |
+| discover, anomaly, surprise, innovation, serendipity | Discovery | `skills/discovery-driven-innovation/SKILL.md` |
+| name, rename, kebab, vocabulary, identifier, schema name | Data design | `skills/canonical-keyword-vocabulary/SKILL.md` |
+| load test, jmeter, throughput, TPS, stress | Load testing | `skills/load-testing/README.md` |
+| auth, secret, pii, threat, token | Security | `skills/SECURITY-REVIEW.md` |
+| test plan, bug ticket, coverage | Quality | `skills/QA-*.md` |
+| deploy, incident, observability, release, CAB | Delivery | `skills/DEVOPS-*.md` |
+| implement, code, fix, unit test | Implementation | `skills/BACKEND-DEVELOPMENT.md` |
+| roadmap, estimate, phase gate, RACI | Planning | `skills/LEAD-*.md` |
 
-### C. Primary role by phase (b6s defaults)
+Product-specific words (a squad name, a campaign, a channel) do not change the role. They only tell you which target system to open. If that system is not in this workspace, say so.
+
+### C. Primary role by phase
 
 | Phase | Default primary | Alternate when… |
 |-------|-----------------|-----------------|

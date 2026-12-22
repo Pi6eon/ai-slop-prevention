@@ -51,7 +51,7 @@ the roster.
 | Kiro Staff Engineer | Orchestration, cross-cutting quality | `README.md`, `CREATE-/ARCHITECT-SPEC-UPDATE.md` |
 | Backend Staff Engineer | Service implementation & patterns | `BACKEND-DEVELOPMENT.md`, `BACKEND-CODE-REVIEW.md` |
 | Frontend Staff Engineer | App ⇄ BFF contract, web/mobile | `FRONTEND-API-CONTRACT.md` |
-| DevOps Staff Engineer | Build/deploy/observe/perf | `DEVOPS-DEPLOYMENT.md`, `DEVOPS-OBSERVABILITY.md`, `DEVOPS-LOADTEST.md`, `DEVOPS-CODECOMMIT-SYNC.md` |
+| DevOps Staff Engineer | Build/deploy/observe/perf | `DEVOPS-DEPLOYMENT.md`, `DEVOPS-OBSERVABILITY.md`, `load-testing/DEVOPS-LOADTEST.md`, `DEVOPS-CODECOMMIT-SYNC.md` |
 | Security Staff Engineer | Auth, secrets, PII, exposure | `SECURITY-REVIEW.md` |
 | Tech Lead / SA / PO / BA | Design approval, scope, priorities | `steering/aidlc-decisions-approval.md` |
 

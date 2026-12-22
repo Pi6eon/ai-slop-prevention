@@ -1,8 +1,6 @@
-# Phase map — `.agents` spaces ↔ `skills/` AI-SDLC
+# Phase map — `.agents` spaces ↔ role playbooks
 
-b6s delivery already has a phase pipeline (`skills/LEAD-PHASE-PIPELINE.md`).
-`.agents/spaces/*` are the **agent co-working lenses**; they wrap that pipeline
-rather than replace it.
+`.agents/spaces/*` are the agent co-working lenses. `skills/LEAD-PHASE-PIPELINE.md` is the build → review → ship pipeline they wrap. Phase folders live in the target product repo when that repo uses them. Otherwise write the same evidence under `.agents/artifacts/`.
 
 ```
  think ──▶ design ──▶ analyze ──▶ plan ──▶ develop ──▶ test ──▶ deliver

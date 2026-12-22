@@ -9,7 +9,7 @@
 > **Companions:**
 > - `DEVOPS-DEPLOYMENT.md` — uses this to verify a rollout and watch it after.
 > - `BACKEND-CODE-REVIEW.md` — checks that changes are properly instrumented.
-> - `DEVOPS-LOADTEST.md` — correlates JMeter results with Grafana CPU/memory.
+> - `load-testing/DEVOPS-LOADTEST.md` — correlates JMeter results with Grafana CPU/memory.
 > - Conventions: `steering/log-standard-maintenance.md`, `steering/framework-core-usage.md` (LoggingService), `steering/tech.md` (monitoring stack).
 
 ## When to Use

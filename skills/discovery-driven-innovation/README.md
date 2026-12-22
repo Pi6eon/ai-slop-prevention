@@ -39,7 +39,6 @@ discovery-driven-innovation/
 ├── README.md
 ├── DISCOVERY_JOURNAL.md
 ├── ADVERSARIAL_TESTS.md
-├── TEST_REPORT.md
 │
 └── examples/
     ├── 01-quantitative-discovery.md
@@ -155,23 +154,9 @@ Do not store sensitive information unnecessarily.
 
 ## 6. Testing
 
-Run the test scenarios in `ADVERSARIAL_TESTS.md`.
+Run the scenarios in `ADVERSARIAL_TESTS.md`.
 
-The tests are designed to detect:
-
-- Confirmation bias.
-- False patterns.
-- Misleading metrics.
-- Contradictory sources.
-- Ambiguous instructions.
-- Infeasible innovations.
-- Unnecessary complexity.
-- Forced discovery.
-
-Use `TEST_REPORT.md` to record actual test results.
-
-A simulated test is not equivalent to an independently executed
-runtime evaluation.
+A simulated pass is not a result. Do not check in a report that only restates the skill's own instructions. After a real run, write what failed, with the evidence, under `.agents/evals/`.
 
 ## 7. Integration with Other AI Skills
 

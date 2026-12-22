@@ -1,5 +1,6 @@
-# Agent directory (A2A-style cards) for b6s-developments
+# Agent directory (A2A-style cards)
 # schema_version: 1
+# Roles for software development. Skill paths are relative to the repository root.
 agents:
   - id: distinguished-engineer
     title: Distinguished Engineer
@@ -17,7 +18,7 @@ agents:
     capabilities: [research_synthesis, hypothesis_design, evidence_review]
     inputs: [research_question, data_availability]
     outputs: [hypothesis, experiment_plan, confidence_notes]
-    skills: [skills/DEVOPS-LOADTEST.md, skills/BACKEND-APPLICATION-TUNING.md]
+    skills: [skills/load-testing/DEVOPS-LOADTEST.md, skills/BACKEND-APPLICATION-TUNING.md]
     space: spaces/think
     risk_default: low
 
@@ -190,7 +191,7 @@ agents:
     skills:
       - skills/DEVOPS-OBSERVABILITY.md
       - skills/DEVOPS-INCIDENT-INVESTIGATION.md
-      - skills/DEVOPS-LOADTEST.md
+      - skills/load-testing/DEVOPS-LOADTEST.md
     space: spaces/deliver
     risk_default: high
 

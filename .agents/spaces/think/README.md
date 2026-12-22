@@ -9,7 +9,8 @@
 
 - `.agents/roles/personas.md` (those roles)
 - `skills/ARCHITECT-SYSTEM-OVERVIEW.md`
-- `skills/LEAD-SQUAD-UNIVERSE-MAP.md`
+- `skills/discovery-driven-innovation/SKILL.md` when the question is still open
+- `skills/LEAD-SQUAD-UNIVERSE-MAP.md` only when the task is about that reference organization
 
 ## Outputs
 

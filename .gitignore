@@ -1,0 +1,11 @@
+# Ephemeral agent state. Keep the README in each folder.
+.agents/runs/*
+!.agents/runs/README.md
+.agents/scratchpad/*
+!.agents/scratchpad/README.md
+.agents/artifacts/*
+!.agents/artifacts/README.md
+
+.DS_Store
+Thumbs.db
+*.tmp

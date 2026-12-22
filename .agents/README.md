@@ -1,47 +1,39 @@
-# `.agents` — AI Agent Workflows co-working space
+# `.agents` — co-working space
 
-Co-working hub for Grok (and other agents) on **b6s-developments**. Built
-from the AI Agent Workflows Handbook: predictable tasks, quality gates, tracing,
-and specialist roles — not one mega-prompt.
+Orchestration for AI Agent Workflows for Software Development. Predictable tasks, quality gates, tracing, and specialist roles. Not one mega-prompt.
+
+Domain playbooks live in [`../skills/`](../skills/README.md). This folder routes and tracks. It does not duplicate them.
 
 ## Layout
 
-```
+```text
 .agents/
-├── AGENTS.md                 # Project context (start here)
-├── README.md                 # This file
-├── config/
-│   └── agent-workflow.config.yaml
-├── roles/
-│   ├── ROUTER.md             # How Grok picks a role
-│   ├── directory.yaml        # Agent cards (A2A-style)
-│   └── personas.md           # Compact persona playbooks
-├── workflows/
-│   ├── 8-step-workflow.md
-│   ├── phase-map.md          # Map to skills/ AI-SDLC phases
-│   └── handoff-protocol.md
-├── knowledge/                # Shared knowledge + handbook digests
-├── registries/               # Skills, tools, policies
-├── tasks/                    # Task ledger + HITL inbox
-├── runs/                     # Checkpoints / resume manifests (ephemeral)
-├── artifacts/                # Versioned outputs (ephemeral by default)
-├── scratchpad/               # Shared blackboard (ephemeral)
-├── evals/                    # Failure cases → regression set
+├── AGENTS.md                 # project context
+├── PROMPT.md                 # starter the bootstrap skill applies
+├── config/agent-workflow.config.yaml
+├── roles/                    # suitable roles: router, cards, personas
+├── workflows/                # 8-step, phase map, handoff
+├── knowledge/
+├── registries/
+├── tasks/
+├── runs/                     # ephemeral checkpoints
+├── artifacts/
+├── scratchpad/
+├── evals/
 └── spaces/{think,design,analyze,plan,develop,test,deliver}/
 ```
 
 ## Quick start
 
-**Default:** just ask — agents auto-scaffold `.agents/PROMPT.md` via
-`skills/LEAD-AGENT-PROMPT-BOOTSTRAP.md` (+ Cursor skill/rule) when you omit it.
+Ask normally. If `.agents/PROMPT.md` was not pasted, `skills/LEAD-AGENT-PROMPT-BOOTSTRAP.md` still applies it.
 
-**Optional explicit paste** (from `PROMPT.md`):
+Optional explicit paste:
 
 ```text
 Read .agents/AGENTS.md and .agents/roles/ROUTER.md.
-Route me to the best principal/distinguished role for this ask,
-enter the matching .agents/spaces/<phase>/, load the linked skills/,
-and run the 8-step agent workflow with .agents/config/agent-workflow.config.yaml.
+Route me to the best role for this ask, enter the matching
+.agents/spaces/<phase>/, load the linked skills/, and run the
+8-step workflow with .agents/config/agent-workflow.config.yaml.
 
 Ask:
 <paste your prompt>
@@ -50,20 +42,15 @@ Ask:
 ## Relationship to `skills/`
 
 | Layer | Responsibility |
-|-------|----------------|
-| `.agents/` | Orchestration, role routing, config, task state, co-working spaces |
-| `skills/` | Domain playbooks (what a Backend / Architect / DevOps worker *does*) |
+| --- | --- |
+| `.agents/` | Orchestration, role routing, config, task state, spaces |
+| `skills/` | The six pillars and the role playbooks |
 
-Agents **route in `.agents`**, then **execute via `skills/`**. Do not duplicate
-playbook content here — link it.
+## Before trusting a path
 
-## Production checklist (short)
-
-See digests under `knowledge/handbooks/`. Before trusting an agent path in prod:
-
-- [ ] Task id + priority + risk
-- [ ] High-risk → human approval
-- [ ] Quality gate before user-facing output
-- [ ] Timeout + bounded retry per worker
-- [ ] Trace fields filled; PII redacted
-- [ ] Cleanup after finish
+- Task id, priority, and risk are set.
+- High risk has a human approval in `tasks/inbox.md`.
+- A quality gate ran before user-facing output.
+- Each worker has a timeout and a bounded retry.
+- Trace fields are filled and personal data is redacted.
+- Temporary files are cleaned up after finish.

@@ -9,7 +9,7 @@
 > **Companions:**
 > - `BACKEND-CODE-REVIEW.md` + `SECURITY-REVIEW.md` — gates that must pass before PREPROD/PROD.
 > - `DEVOPS-OBSERVABILITY.md` — how to verify a rollout and watch it after.
-> - `DEVOPS-LOADTEST.md` — performance sign-off (SIT) before a risky release.
+> - `load-testing/DEVOPS-LOADTEST.md` — performance sign-off (SIT) before a risky release.
 > - Conventions: `steering/tech.md` (build/CI), `steering/structure.md` (trueapp-config, dual CI), `steering/aws-infra-database-resources-en.md`, `steering/aidlc-decisions-approval.md` (CAB).
 
 ## When to Use
@@ -26,7 +26,7 @@
 | Env | Profile | Purpose | Gate |
 |-----|---------|---------|------|
 | **local** | `local` | Dev laptop (Docker Postgres/Redis) | none |
-| **DEV/SIT** | `develop` / `sit` | Integration + load test (`DEVOPS-LOADTEST.md`) | none |
+| **DEV/SIT** | `develop` / `sit` | Integration + load test (`load-testing/DEVOPS-LOADTEST.md`) | none |
 | **UAT** | `uat` | QA sign-off | team |
 | **PREPROD** | `preprod` | Regression, prod-like | **Minor CAB** |
 | **PROD** | `production` | Live | **CAB + HOTO + maintenance window** |

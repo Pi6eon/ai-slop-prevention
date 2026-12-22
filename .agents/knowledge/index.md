@@ -1,33 +1,35 @@
 # Shared knowledge index
 
-Curated pointers for agents. Prefer these over inventing process.
+Prefer these over inventing process.
 
-## Project knowledge
+## This repository
 
 | Resource | Path |
-|----------|------|
-| Agent entry / do-nots | `.agents/AGENTS.md` |
+| --- | --- |
+| Entry rules | `AGENTS.md` |
+| Agent context | `.agents/AGENTS.md` |
 | Skills catalog | `skills/README.md` |
+| Slop prevention | `skills/ai-slop-prevention/` |
+| Discovery-driven innovation | `skills/discovery-driven-innovation/SKILL.md` |
+| Specs-driven development | `skills/specs-driven-development/SKILL.md` |
+| Roles | `.agents/roles/ROUTER.md`, `.agents/roles/directory.yaml` |
+| Load-testing suites | `skills/load-testing/README.md` |
+| Keyword vocabulary | `skills/canonical-keyword-vocabulary/SKILL.md` |
 | Phase pipeline | `skills/LEAD-PHASE-PIPELINE.md` |
-| Squad ownership | `skills/LEAD-SQUAD-OWNERSHIP.md` |
-| System overview | `skills/ARCHITECT-SYSTEM-OVERVIEW.md` |
-| Error codes | `skills/ARCHITECT-ERROR-CODE-STANDARD.md` |
-| CodeCommit sync | `skills/DEVOPS-CODECOMMIT-SYNC.md` |
-| Feature examples | `features/LUNAR/` |
+| Ownership | `skills/LEAD-SQUAD-OWNERSHIP.md` |
 
-## Handbook digests (this folder)
+## Handbook digests
 
 | Digest | Covers |
-|--------|--------|
-| `handbooks/workflows.md` | Components, 8 steps, risk paths, coder build order |
-| `handbooks/defaults.md` | Config principles + where defaults live |
-| `handbooks/centralized-resources.md` | Shared knowledge / skills / task state / resume / infra |
+| --- | --- |
+| `handbooks/workflows.md` | Components, 8 steps, risk paths |
+| `handbooks/defaults.md` | Config principles and where defaults live |
+| `handbooks/centralized-resources.md` | Shared knowledge, skills, task state, resume |
 
 ## Decision log
 
-Append decisions to `decision-log.md` (what / why / who / rejected alternatives).
+Append decisions to `decision-log.md` (what, why, who, rejected alternatives).
 
 ## Provenance
 
-Facts about APIs and southbound systems must cite: repo path, skill, or steering
-doc. If uncited, treat as unverified.
+Facts about APIs and downstream systems must cite a repo path, a skill, or a steering doc in the target product. If uncited, treat them as unverified. This repository does not contain the product source those citations point at.

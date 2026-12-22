@@ -6,10 +6,10 @@
 > a consistent, comparable format.
 >
 > **Companions:**
-> - `BACKEND-DEVELOPMENT.md` — implement a feature in the services (build + tests).
-> - `DEVOPS-CODECOMMIT-SYNC.md` — sync the source repos from CodeCommit.
+> - `../BACKEND-DEVELOPMENT.md` — implement a feature in the services (build + tests).
+> - `../DEVOPS-CODECOMMIT-SYNC.md` — sync the source repos from CodeCommit.
+> - `README.md` — how this file, `BACKEND-JMETER.md`, and `BACKEND-JMETER-FILES-UPLOAD.md` fit together.
 > - **This file** — load-test a service once it's deployed to SIT.
-> - Source how-tos folded into this skill: `skills/loadtest/*.md`.
 
 Where `BACKEND-DEVELOPMENT.md` lands the code, this playbook **exercises it under load**
 before it reaches production, and captures the evidence (JMeter dashboard +
@@ -18,11 +18,11 @@ Grafana CPU/memory) needed for a performance sign-off.
 ## Folder layout
 
 ```
-.  (trueapp-developments/skills/)
-├── DEVOPS-LOADTEST.md                 # this file — the playbook
-└── loadtest/
-    ├── How to loadtest on AWS EC2 Staging-UAT-SIT.md      # env + EC2/JMeter runbook
-    └── How to run TrueApp load tests on AWS JMeter in SIT.md  # step-by-step + sample .jmx + reporting
+skills/load-testing/
+├── README.md                          # which suite to open
+├── DEVOPS-LOADTEST.md                 # this file — the plan
+├── BACKEND-JMETER.md                  # JMeter 5.6.3 functions
+└── BACKEND-JMETER-FILES-UPLOAD.md     # upload mocks
 ```
 
 ---

@@ -1,79 +1,73 @@
-# AGENTS.md — b6s-developments
+# AGENTS.md — AI Agent Workflows for Software Development
 
-> Project context file for multi-agent co-working. Every Grok / Cursor / Kiro
-> session that works this monorepo-of-repos **starts here**, then routes to a
-> role, a space, and a skill.
+> Project context for multi-agent co-working. A session starts at the repository
+> [`AGENTS.md`](../AGENTS.md), then here, then a role, a space, and a skill.
 
 ## What this workspace is
 
-`b6s-developments/` is the **local working set** for b6s CommonBE and
-related services: cloned `b6s-*` CodeCommit repos, reusable `skills/`
-playbooks, feature phase folders under `features/`, and this `.agents/`
-co-working space for AI Agent Workflows.
-
-**Do not treat cloned `b6s-*/` trees as the source of process docs** — they
-are product code. Process, prompts, and agent state live in:
+This repository holds the **workflow**: orchestration under `.agents/`, and the six pillars under `skills/`.
 
 | Path | Owns |
-|------|------|
-| `skills/` | Role-leading playbooks (ARCHITECT / BACKEND / DEVOPS / …) |
-| `.agents/` | Orchestration, roles, config, task ledger, spaces, evals |
-| `features/` | Per-feature AI-SDLC phase outputs (phase3 → phase5B) |
+| --- | --- |
+| `skills/ai-slop-prevention/` | Eager, diligent, recommender behavior, plus audit and quorum review |
+| `skills/discovery-driven-innovation/` | Observe, verify, and only then propose an innovation |
+| `skills/specs-driven-development/` | BRD / PRD / FSD and the link into `ARCHITECT-SPEC-*` |
+| `skills/{ROLE}-*.md` | Role playbooks. What a specialist does |
+| `skills/load-testing/` | Load-test plan, JMeter functions, upload mocks |
+| `skills/canonical-keyword-vocabulary/` | Naming grammar for APIs, jobs, and data operations |
+| `.agents/` | Routing, config, task ledger, spaces, evals |
+
+It does **not** contain application source or per-feature phase folders. Role playbooks often name a TrueApp CommonBE reference layout (`trueapp-developments/`, `features/{squad}/{feature}/`, `steering/`). Those paths are the reference, not files in this repo. If the task is about another product, use that product's tree. If a cited file is missing, stop and report it.
 
 ## Goals
 
-- Make agent work **predictable**: clear Task → Triage → Prepare → Execute →
-  Quality gate → Deliver → Track → Cleanup.
-- Prefer **one specialist worker per duty**; escalate high-risk work to a human.
-- Never invent southbound paths, error codes, or ownership — use code + skills.
+- Make agent work predictable: Task → Triage → Prepare → Execute → Quality gate → Deliver → Track → Cleanup.
+- Prefer one specialist worker per duty. Escalate high-risk work to a human.
+- Never invent integration URLs, error codes, or ownership.
 
-## Constraints ("do not")
+## Constraints
 
-- Do **not** hardcode people's names (see squad ownership skill).
-- Do **not** lower quality-gate standards to meet a deadline.
-- Do **not** write secrets, PII, or credentials into prompts, logs, or scratchpads.
-- Do **not** guess APIGW / southbound URLs — read code and steering.
-- Do **not** commit cloned `b6s-*/` repos into this parent folder's git.
-- Do **not** enable long-term memory without explicit user consent.
+- Do not hardcode people's names. Use the ownership skill or ask.
+- Do not lower quality-gate standards to meet a deadline.
+- Do not write secrets, personal data, or credentials into prompts, logs, or scratchpads.
+- Do not guess API gateway or downstream URLs. Read code and steering in the target repo, or mark the fact open.
+- Do not enable long-term memory without explicit user consent.
+- Do not treat duplicate drafts as extra skills. Each pillar has one canonical entry. See `skills/README.md`.
 
-## How Grok should start every prompt task
+## How to start a task
 
-0. **Auto-scaffold PROMPT** — if the user did **not** paste `.agents/PROMPT.md`
-   (or its short form), apply it automatically per
-   `skills/LEAD-AGENT-PROMPT-BOOTSTRAP.md` (also
-   `.cursor/skills/b6s-agent-prompt-bootstrap/` + always-on rule). Do not nag
-   them to re-paste.
-1. **Receive** — turn the raw ask into a Task (`tasks/_template.md`).
-2. **Route** — pick the best role via `roles/ROUTER.md` (phase × risk × domain).
-3. **Enter space** — work inside the matching `spaces/{phase}/`.
-4. **Load skill** — open the linked skill(s) under `skills/`.
-5. **Run 8-step workflow** — `workflows/8-step-workflow.md` + config.
-6. **Gate** — fail closed; retry with reason ≤ `gate.max_tries`.
-7. **Deliver + checkpoint** — write artifacts / resume manifest; cleanup.
+0. **Auto-scaffold** — if the user did not paste `.agents/PROMPT.md`, apply `skills/LEAD-AGENT-PROMPT-BOOTSTRAP.md`. Do not ask them to paste it.
+1. **Receive** — turn the ask into a task (`tasks/_template.md`).
+2. **Route** — one role via `roles/ROUTER.md`.
+3. **Enter space** — `spaces/{phase}/`.
+4. **Load skill** — the pillar skill, the role playbook, or both when the router says so.
+5. **Slop check** — on a real deliverable, load `skills/ai-slop-prevention/ai-slop-prevention/SKILL.md`.
+6. **Run the 8-step workflow** — `workflows/8-step-workflow.md` plus `config/agent-workflow.config.yaml`.
+7. **Gate** — fail closed. Retry with a reason, at most `gate.max_tries`.
+8. **Deliver and checkpoint** — artifacts and a resume manifest, then cleanup.
 
-## Role → phase map (quick)
+## Role to phase
 
-| Phase space | Primary roles | Existing skills prefix |
-|-------------|---------------|------------------------|
-| `think` | Distinguished Engineer, Distinguished Scientist | LEAD-, ARCHITECT-SYSTEM-OVERVIEW |
-| `design` | Principal Architect, Enterprise/Solutions Architect, Principal Designer, Principal UX Researcher | ARCHITECT-SPEC-*, ARCHITECT-*-ANALYSIS |
-| `analyze` | Principal Data Scientist, Principal ML Engineer, Principal Systems Engineer | ARCHITECT-WORKFLOW/STATE-MACHINE, BACKEND-*-TUNING |
-| `plan` | Principal Product Manager, Principal Technical Program Manager | LEAD-PHASE-PIPELINE, LEAD-TASK-STEPPER, LEAD-SQUAD-* |
-| `develop` | Staff Engineer, Principal Engineer, Principal Solutions Architect | BACKEND-DEVELOPMENT, FRONTEND-API-CONTRACT |
-| `test` | Principal SDET/Test Architect, Principal Security Engineer | QA-*, SECURITY-REVIEW, BACKEND-CODE-REVIEW |
-| `deliver` | Principal SRE, Principal Cloud/Infra Architect, Principal Build/Release, Principal Technical Writer | DEVOPS-*, SUPPORT-* |
+| Phase space | Primary roles | Skills |
+| --- | --- | --- |
+| `think` | Distinguished Engineer, Distinguished Scientist | `LEAD-*`, `ARCHITECT-SYSTEM-OVERVIEW`, discovery when a surprise appears |
+| `design` | Principal Architect, Enterprise/Solutions Architect, Principal Designer, Principal UX Researcher | `specs-driven-development`, `ARCHITECT-SPEC-*`, `ARCHITECT-*-ANALYSIS` |
+| `analyze` | Principal Data Scientist, Principal ML Engineer, Principal Systems Engineer | Workflow and state-machine analysis, tuning playbooks, keyword vocabulary when naming data |
+| `plan` | Principal Product Manager, Principal Technical Program Manager | `LEAD-PHASE-PIPELINE`, `LEAD-TASK-STEPPER`, `LEAD-SQUAD-*` |
+| `develop` | Staff Engineer, Principal Engineer, Principal Solutions Architect | `BACKEND-DEVELOPMENT`, `FRONTEND-API-CONTRACT` |
+| `test` | Principal SDET/Test Architect, Principal Security Engineer | `QA-*`, `SECURITY-REVIEW`, `BACKEND-CODE-REVIEW` |
+| `deliver` | Principal SRE, Principal Cloud/Infra Architect, Principal Build/Release, Principal Technical Writer | `DEVOPS-*`, `load-testing/`, `SUPPORT-*` |
 
-Full agent cards: `roles/directory.yaml`. Selection rules: `roles/ROUTER.md`.
+Agent cards: `roles/directory.yaml`. Selection rules: `roles/ROUTER.md`.
 
-## Minimum viable shared resources
+## Shared resources
 
-1. Task ledger + event journal → `tasks/`
-2. Checkpoint / resume → `runs/`
+1. Task ledger and inbox → `tasks/`
+2. Checkpoint / resume → `runs/` (ephemeral; gitignored except the README)
 3. Artifact store → `artifacts/`
-4. Skill + tool registry → `registries/` + `skills/`
-5. Shared knowledge → `knowledge/` (+ curated skills docs)
+4. Skill and tool registry → `registries/` and `skills/`
+5. Shared knowledge → `knowledge/`
 
 ## Config
 
-Single source of defaults: `config/agent-workflow.config.yaml`.
-Change config = treat like a code change (reason, review, eval).
+Single source of defaults: `config/agent-workflow.config.yaml`. Change it like code: a reason, a review, and an eval note.

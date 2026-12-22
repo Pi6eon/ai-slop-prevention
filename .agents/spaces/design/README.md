@@ -6,6 +6,7 @@
 
 ## Load
 
+- `skills/specs-driven-development/SKILL.md`
 - `skills/ARCHITECT-SPEC-DRIVEN-DEVELOPMENT.md`
 - `skills/ARCHITECT-SPEC-CREATE.md` / `ARCHITECT-SPEC-UPDATE.md`
 - `skills/ARCHITECT-API-SPEC-TEMPLATE.md`
@@ -13,9 +14,9 @@
 
 ## Outputs
 
-- Feature design under `features/{squad}/{feature}/` (or specs mirror)
-- Sequences / story cards as required by architect skills
+- Specs under `.agents/artifacts/` in this repo
+- In a product repo: the feature design folder that repo already uses
 
 ## Gate
 
-Traceability to requirements; error-code standard respected; no guessed integrations.
+Traceability to requirements. No guessed integrations or error codes. If the cited error-code standard is for another product, do not copy its ranges.

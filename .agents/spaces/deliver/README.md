@@ -10,13 +10,13 @@
 - `skills/DEVOPS-DEPLOYMENT.md`
 - `skills/DEVOPS-OBSERVABILITY.md`
 - `skills/DEVOPS-INCIDENT-INVESTIGATION.md`
-- `skills/DEVOPS-LOADTEST.md`
+- `skills/load-testing/DEVOPS-LOADTEST.md`
 - `skills/SUPPORT-SERVICE-CATALOGUE.md` for support-facing docs
 
 ## Outputs
 
-- `features/.../phase5/`, `phase5A/`, `phase5B/`
-- Runbooks / incident notes under `artifacts/` when not feature-scoped
+- Runbooks and load-test evidence under `artifacts/` when the target repo has no feature folder
+- In a product repo that uses the phase pipeline: `phase5/`, `phase5A/`, `phase5B/`
 
 ## Gate
 

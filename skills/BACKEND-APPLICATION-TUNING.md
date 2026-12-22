@@ -9,7 +9,7 @@
 >
 > **Companions:**
 > - `BACKEND-DATABASE-TUNING.md` / `BACKEND-CACHE-TUNING.md` — the persistence-tier halves.
-> - `DEVOPS-LOADTEST.md` — generates the load that reveals + validates tuning.
+> - `load-testing/DEVOPS-LOADTEST.md` — generates the load that reveals + validates tuning.
 > - `DEVOPS-OBSERVABILITY.md` — where the metrics/GC/heap evidence comes from.
 > - `DEVOPS-INCIDENT-INVESTIGATION.md` — when latency/OOM is an incident.
 > - Source of truth: `steering/tech.md` (Java 17, Spring Boot 3.5.8, framework-core, Micrometer), `steering/framework-core-usage.md` (HTTP wrappers, `common_service_endpoint` pool knobs).
@@ -28,7 +28,7 @@ allocation, startup/warmup. **Out of scope (delegate):** SQL/index/JPA →
 ## The Tuning Contract
 
 ### 1. Measure first (baseline + target)
-- Never tune blind. Capture a baseline under representative load (`DEVOPS-LOADTEST.md`):
+- Never tune blind. Capture a baseline under representative load (`load-testing/DEVOPS-LOADTEST.md`):
   P95/P99 latency, throughput (TPS), CPU%, heap usage, **GC pause time/frequency**,
   thread count, and error rate — from actuator + Grafana (`DEVOPS-OBSERVABILITY.md`).
 - Endpoints: `…/actuator/metrics/{jvm.gc.pause,jvm.memory.used,http.server.requests,executor.*,hikaricp.connections.*}`, `…/actuator/prometheus`, `…/actuator/threaddump`, `…/actuator/heapdump`.
@@ -82,7 +82,7 @@ allocation, startup/warmup. **Out of scope (delegate):** SQL/index/JPA →
 - Set **readiness** probe so K8s only routes traffic once pools/caches are warm; keep **liveness** lenient enough to survive a GC pause. Consider a small warmup hit to prime JIT + connection pools before load.
 
 ### 11. Verify the win
-- Re-run the same `DEVOPS-LOADTEST.md` profile; compare against the baseline: P99, TPS,
+- Re-run the same `load-testing/DEVOPS-LOADTEST.md` profile; compare against the baseline: P99, TPS,
   CPU% (+ throttling), heap/GC-pause, thread/pool saturation, error rate.
 - Confirm **no regression** elsewhere (a bigger pool upstream must not blow the
   DB/Redis connection budget). Record before/after numbers and the single change set.
@@ -94,7 +94,7 @@ allocation, startup/warmup. **Out of scope (delegate):** SQL/index/JPA →
 - **Percentage heap, not fixed `-Xmx`,** in containers; memory limit > heap + overhead or you'll get OOMKilled.
 - **Bound everything** — pools, queues, timeouts. Unbounded is a latent outage under load.
 - **Config-tier knobs are per-env** — `common_service_endpoint` pool/timeout changes go through `DEVOPS-DEPLOYMENT.md`, verified in UAT/PREPROD before PROD.
-- **Don't tune on a laptop.** Validate in SIT/UAT with representative concurrency (`DEVOPS-LOADTEST.md`); dev boxes hide throttling and pool effects.
+- **Don't tune on a laptop.** Validate in SIT/UAT with representative concurrency (`load-testing/DEVOPS-LOADTEST.md`); dev boxes hide throttling and pool effects.
 - Scaling **out** beats scaling **up** for an I/O-bound BFF — but re-check the shared DB/Redis budget.
 
 ## Definition of Done
@@ -117,7 +117,7 @@ allocation, startup/warmup. **Out of scope (delegate):** SQL/index/JPA →
 | Async | bounded `ThreadPoolTaskExecutor` (core/max/queue) | config + `@Async`/`@Scheduled` |
 | Resilience | `ProxyService.ciruitBreaker()`, endpoint timeouts | `steering/framework-core-usage.md` |
 | Evidence | `actuator/metrics|prometheus|threaddump|heapdump`, Grafana | `DEVOPS-OBSERVABILITY.md` |
-| Right-sizing | representative load test | `DEVOPS-LOADTEST.md` |
+| Right-sizing | representative load test | `load-testing/DEVOPS-LOADTEST.md` |
 
 - Persistence tiers: `BACKEND-DATABASE-TUNING.md`, `BACKEND-CACHE-TUNING.md`. Incidents: `DEVOPS-INCIDENT-INVESTIGATION.md`.
 - Stack/APIs: `steering/tech.md`, `steering/framework-core-usage.md`.

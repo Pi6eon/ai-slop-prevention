@@ -13,7 +13,7 @@
 
 ## Outputs
 
-- Phase checklist mapped to `features/.../phase3|4|5*`
+- Phase checklist. In a product repo that uses the pipeline, map it onto `phase3`, `phase4`, and `phase5`. Otherwise keep it in the task file.
 - Task breakdown with risk flags
 
 ## Gate

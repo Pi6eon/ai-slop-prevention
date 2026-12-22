@@ -5,16 +5,14 @@
 > still routes to a specialist role, space, skills, and the 8-step workflow.
 >
 > **Companions:**
-> - `.agents/PROMPT.md` — canonical starter text (source of truth for the scaffold)
+> - `.agents/PROMPT.md` — canonical starter text
 > - `.agents/AGENTS.md` — project context
 > - `.agents/roles/ROUTER.md` — role selection
 > - `.agents/workflows/8-step-workflow.md` — execution loop
-> - `.cursor/skills/trueapp-agent-prompt-bootstrap/SKILL.md` — Cursor auto-invoke skill
-> - `.cursor/rules/trueapp-agents-prompt-bootstrap.mdc` — always-on project rule
 
 ## When to Use
 
-- **Every** prompt task in `trueapp-developments` unless the user already included
+- **Every** prompt task in this repository unless the user already included
   the PROMPT.md / short-form routing text.
 - Meta asks about `.agents` itself still bootstrap first, then answer.
 

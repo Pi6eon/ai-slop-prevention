@@ -14,7 +14,7 @@
 
 ## Outputs
 
-- `features/.../phase4/code-review-report.md` (+ design-alignment as needed)
+- Review notes under `artifacts/`, or `phase4/` in a product repo that uses the pipeline
 
 ## Gate
 

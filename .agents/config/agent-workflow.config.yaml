@@ -1,9 +1,9 @@
 # agent-workflow.config.yaml
-# Defaults for b6s-developments AI Agent Workflows.
+# Defaults for AI Agent Workflows for Software Development.
 # Safe-first (strict then relax). Adjust from 2–4 weeks of traces + evals.
 # Single source of truth — do not embed these values in prompts or role cards.
-# version: 1.0.0
-# owner: b6s-developments platform (review monthly + after incidents)
+# version: 1.1.0
+# owner: this repository (review monthly + after incidents)
 
 task:
   priority_levels: [low, normal, high, urgent]
@@ -131,10 +131,9 @@ environments:
     memory: opt_in
     fallback: real
 
-# b6s-specific routing hints
-b6s:
+# Workspace routing hints. Feature folders live in the target product repo, not here.
+workspace:
   skills_root: skills/
-  features_root: features/
   spaces_root: .agents/spaces/
   high_risk_skills_require_approval:
     - SECURITY-REVIEW

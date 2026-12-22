@@ -1,6 +1,8 @@
-# BRD, PRD and FSD Templates for AI Coding Agents
+# BRD, PRD, and FSD
 
-A reusable set of sections and expected details for turning a business goal into software an AI agent can build and verify
+Canonical template for a feature an agent will build. Operating rules: [`../SKILL.md`](../SKILL.md). Readiness check: [`quality-checklist.md`](quality-checklist.md).
+
+Do not invent ROI, baselines, or personas to fill a section. Mark it not applicable and say why. A longer business case is only for a new product, a spend decision, or a compliance review.
 
 ## How to use these templates
 
