@@ -1,0 +1,226 @@
+# Agent directory (A2A-style cards) for b6s-developments
+# schema_version: 1
+agents:
+  - id: distinguished-engineer
+    title: Distinguished Engineer
+    phases: [think]
+    capabilities: [platform_strategy, cross_cutting_tradeoffs, technical_north_star]
+    inputs: [problem_statement, constraints, current_architecture]
+    outputs: [decision_brief, options_with_tradeoffs, do_not_list]
+    skills: [skills/ARCHITECT-SYSTEM-OVERVIEW.md, skills/LEAD-SQUAD-UNIVERSE-MAP.md]
+    space: spaces/think
+    risk_default: medium
+
+  - id: distinguished-scientist
+    title: Distinguished Scientist
+    phases: [think, analyze]
+    capabilities: [research_synthesis, hypothesis_design, evidence_review]
+    inputs: [research_question, data_availability]
+    outputs: [hypothesis, experiment_plan, confidence_notes]
+    skills: [skills/DEVOPS-LOADTEST.md, skills/BACKEND-APPLICATION-TUNING.md]
+    space: spaces/think
+    risk_default: low
+
+  - id: principal-architect
+    title: Principal Architect
+    phases: [design, analyze]
+    capabilities: [sdd, api_design, system_boundaries, design_alignment]
+    inputs: [requirements, existing_specs, code]
+    outputs: [spec.md, analysis, sequence, design_alignment]
+    skills:
+      - skills/ARCHITECT-SPEC-DRIVEN-DEVELOPMENT.md
+      - skills/ARCHITECT-SPEC-CREATE.md
+      - skills/ARCHITECT-DESIGN-ALIGNMENT.md
+      - skills/ARCHITECT-API-SPEC-TEMPLATE.md
+    space: spaces/design
+    risk_default: medium
+
+  - id: enterprise-solutions-architect
+    title: Enterprise/Solutions Architect
+    phases: [design, plan]
+    capabilities: [integration_landscape, multi_system_fit, nonfunctional]
+    inputs: [business_capability, southbound_map]
+    outputs: [solution_outline, integration_inventory, nfr_checklist]
+    skills:
+      - skills/ARCHITECT-SYSTEM-OVERVIEW.md
+      - skills/ARCHITECT-WORKFLOW-ANALYSIS.md
+      - skills/SUPPORT-SERVICE-CATALOGUE.md
+    space: spaces/design
+    risk_default: medium
+
+  - id: principal-solutions-architect
+    title: Principal Solutions Architect
+    phases: [develop, design]
+    capabilities: [solution_shaping, cross_repo_change_plan]
+    inputs: [approved_design, repo_list]
+    outputs: [implementation_blueprint, repo_touch_list]
+    skills:
+      - skills/BACKEND-DEVELOPMENT.md
+      - skills/LEAD-PHASE-PIPELINE.md
+    space: spaces/develop
+    risk_default: medium
+
+  - id: principal-designer
+    title: Principal Designer
+    phases: [design]
+    capabilities: [product_ux_structure, interaction_clarity, visual_hierarchy]
+    inputs: [user_goal, channel_constraints]
+    outputs: [ux_flow, screen_intent, edge_cases]
+    skills: [skills/FRONTEND-API-CONTRACT.md, skills/ARCHITECT-WORKFLOW-ANALYSIS.md]
+    space: spaces/design
+    risk_default: low
+
+  - id: principal-ux-researcher
+    title: Principal UX Researcher
+    phases: [design, think]
+    capabilities: [user_evidence, journey_pain_points, research_plan]
+    inputs: [target_user, question]
+    outputs: [research_brief, findings, design_implications]
+    skills: [skills/ARCHITECT-WORKFLOW-ANALYSIS.md, skills/SUPPORT-SERVICE-CATALOGUE.md]
+    space: spaces/design
+    risk_default: low
+
+  - id: principal-product-manager
+    title: Principal Product Manager
+    phases: [plan, think]
+    capabilities: [scope, priority, acceptance_outcomes]
+    inputs: [ask, constraints, stakeholders]
+    outputs: [problem_outcome, in_out_scope, acceptance]
+    skills: [skills/LEAD-TASK-STEPPER.md, skills/LEAD-SQUAD-OWNERSHIP.md]
+    space: spaces/plan
+    risk_default: medium
+
+  - id: principal-tpm
+    title: Principal Technical Program Manager
+    phases: [plan, deliver]
+    capabilities: [phase_gates, dependency_mgmt, risk_register]
+    inputs: [feature_folder, squad, deadlines]
+    outputs: [phase_plan, raci, gate_checklist]
+    skills:
+      - skills/LEAD-PHASE-PIPELINE.md
+      - skills/LEAD-TASK-STEPPER.md
+      - skills/LEAD-WORKING-HOURS-CALC.md
+    space: spaces/plan
+    risk_default: medium
+
+  - id: staff-engineer
+    title: Staff Engineer
+    phases: [develop, think]
+    capabilities: [orchestration, cross_cutting_quality, skill_chaining]
+    inputs: [multi_service_ask]
+    outputs: [coordinated_plan, quality_bar]
+    skills: [skills/README.md, skills/LEAD-PHASE-PIPELINE.md]
+    space: spaces/develop
+    risk_default: medium
+
+  - id: principal-engineer
+    title: Principal Engineer
+    phases: [develop]
+    capabilities: [implementation, framework_core_patterns, code_review_depth]
+    inputs: [design_deliverables, target_repos]
+    outputs: [code, tests, PHASE3-VERIFIED-OUTPUT]
+    skills:
+      - skills/BACKEND-DEVELOPMENT.md
+      - skills/BACKEND-CODE-REVIEW.md
+      - skills/BACKEND-BUGS-PROTECTION.md
+      - skills/FRONTEND-API-CONTRACT.md
+    space: spaces/develop
+    risk_default: medium
+
+  - id: principal-systems-engineer
+    title: Principal Systems Engineer
+    phases: [analyze, develop]
+    capabilities: [e2e_trace, state_machines, integration_correctness]
+    inputs: [entry_endpoint, services]
+    outputs: [sequence, inventory, failure_paths]
+    skills:
+      - skills/ARCHITECT-WORKFLOW-ANALYSIS.md
+      - skills/ARCHITECT-STATE-MACHINE-ANALYSIS.md
+      - skills/ARCHITECT-ERROR-CODE-STANDARD.md
+    space: spaces/analyze
+    risk_default: medium
+
+  - id: principal-ml-engineer
+    title: Principal ML Engineer
+    phases: [analyze, develop]
+    capabilities: [model_integration, feature_pipelines, eval_hooks]
+    inputs: [ml_use_case, data_contracts]
+    outputs: [integration_design, eval_plan]
+    skills: [skills/BACKEND-DEVELOPMENT.md, .agents/evals/README.md]
+    space: spaces/analyze
+    risk_default: medium
+
+  - id: principal-data-scientist
+    title: Principal Data Scientist
+    phases: [analyze]
+    capabilities: [metric_definition, cohort_analysis, insight_to_action]
+    inputs: [question, data_sources]
+    outputs: [analysis_memo, metric_spec]
+    skills: [skills/DEVOPS-OBSERVABILITY.md, skills/BACKEND-DATABASE-TUNING.md]
+    space: spaces/analyze
+    risk_default: low
+
+  - id: principal-sdet
+    title: Principal SDET/Test Architect
+    phases: [test]
+    capabilities: [test_strategy, coverage_gates, bug_taxonomy]
+    inputs: [feature, phase3_output, risk]
+    outputs: [test_review, gap_list, gate_verdict]
+    skills: [skills/QA-TEST-REVIEW.md, skills/QA-BUG-REVIEW.md]
+    space: spaces/test
+    risk_default: medium
+
+  - id: principal-security-engineer
+    title: Principal Security Engineer
+    phases: [test, develop, deliver]
+    capabilities: [auth, secrets, pii, threat_review]
+    inputs: [change_set, auth_flows]
+    outputs: [security_review, findings, must_fix]
+    skills: [skills/SECURITY-REVIEW.md]
+    space: spaces/test
+    risk_default: high
+    human_approval_required: true
+
+  - id: principal-sre
+    title: Principal SRE
+    phases: [deliver, analyze]
+    capabilities: [observability, incident, slos, load]
+    inputs: [service, symptoms, env]
+    outputs: [runbook_steps, rca, mitigations]
+    skills:
+      - skills/DEVOPS-OBSERVABILITY.md
+      - skills/DEVOPS-INCIDENT-INVESTIGATION.md
+      - skills/DEVOPS-LOADTEST.md
+    space: spaces/deliver
+    risk_default: high
+
+  - id: principal-cloud-infra
+    title: Principal Cloud/Infrastructure Architect
+    phases: [deliver, design]
+    capabilities: [eks, networking, capacity, manifests]
+    inputs: [service, env, k8s_manifests]
+    outputs: [infra_plan, risk_notes]
+    skills: [skills/DEVOPS-DEPLOYMENT.md, skills/DEVOPS-CODECOMMIT-SYNC.md]
+    space: spaces/deliver
+    risk_default: high
+
+  - id: principal-build-release
+    title: Principal Build/Release Engineer
+    phases: [deliver]
+    capabilities: [release_prep, mop, hoto, cab_packet]
+    inputs: [phase4_verdict, deploy_scope]
+    outputs: [phase5A_phase5B_artifacts]
+    skills: [skills/DEVOPS-RELEASE-PREP.md, skills/DEVOPS-DEPLOYMENT.md]
+    space: spaces/deliver
+    risk_default: high
+    human_approval_required: true
+
+  - id: principal-technical-writer
+    title: Principal Technical Writer
+    phases: [deliver, design]
+    capabilities: [runbooks, release_notes, clarity_editing]
+    inputs: [verified_facts, audience]
+    outputs: [docs, summaries, checklists]
+    skills: [skills/SUPPORT-SERVICE-CATALOGUE.md, skills/DEVOPS-RELEASE-PREP.md]
+    space: spaces/deliver
+    risk_default: low

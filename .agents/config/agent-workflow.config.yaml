@@ -1,0 +1,142 @@
+# agent-workflow.config.yaml
+# Defaults for b6s-developments AI Agent Workflows.
+# Safe-first (strict then relax). Adjust from 2–4 weeks of traces + evals.
+# Single source of truth — do not embed these values in prompts or role cards.
+# version: 1.0.0
+# owner: b6s-developments platform (review monthly + after incidents)
+
+task:
+  priority_levels: [low, normal, high, urgent]
+  clarify_if_ambiguous: true
+
+triage:
+  risk_levels: [low, medium, high]
+  when_unsure: round_up
+  high_risk_action: wait_for_human
+  high_risk_triggers:
+    - personal_data
+    - money_or_payment
+    - permanent_delete_or_mutate
+    - external_message_send
+    - admin_privilege
+    - production_deploy
+    - secrets_or_crypto
+    - customer_facing_breaking_change
+
+approval:
+  timeout_hours: 24
+  on_timeout: cancel
+
+prepare:
+  preflight: [tools_reachable, credentials_valid, budget_ok, input_valid, skill_loaded, space_entered]
+  on_missing: stop_and_report
+  context_budget_ratio: 0.7
+  default_permission: read_only
+  input_validation: [schema, max_size, allowed_file_types]
+
+worker:
+  timeout_sec: { llm: 60, tool: 30 }
+  max_parallel: 4
+  max_steps: 10
+  temperature: 0.2
+  max_output_tokens: 1500
+  single_job: true
+
+gate:
+  checks: [schema, rules, content, safety]
+  max_tries: 3
+  on_fail: [retry_with_reason, fallback, escalate]
+  lower_standard_on_deadline: false
+  judge: separate_from_worker
+
+timing:
+  deadline_sec: { interactive: 60, background: 900 }
+  status_update_after_sec: 10
+  rate_limit_ratio: 0.75
+  queue_overflow: drop_low_priority_first
+  degrade_mode: concise_answer_disable_slow_features
+
+retry:
+  max_attempts: 3
+  backoff_sec: 1
+  backoff_factor: 2
+  only_for: [timeout, rate_limit, server_error]
+
+circuit_breaker: { failures: 5, open_sec: 60 }
+fallback: { model: secondary, tool: secondary, role: escalate_to_human }
+checkpoint: after_each_worker
+
+tracking:
+  redact_pii: true
+  retention_days: { trace: 30, audit: 365 }
+  alert: { fail_rate: 0.05, window_min: 15, p95_latency_factor: 2 }
+  fields:
+    - task_id
+    - step
+    - role
+    - space
+    - skill
+    - started_at
+    - ended_at
+    - tokens_in
+    - tokens_out
+    - cost
+    - gate_result
+    - error
+
+budget:
+  soft_factor: 2
+  hard_factor: 4
+  on_exceeded: stop_and_report
+
+memory:
+  enabled: false
+  requires_consent: true
+  ttl_days: 90
+  store_only: user_preferences_never_secrets
+
+cleanup:
+  on_finish: [clear_context, delete_temp_files, close_sandbox]
+
+sandbox: { network: deny, allowlist: [] }
+
+eval:
+  min_cases: 20
+  release_rule: not_worse_than_baseline
+  rollout: [shadow, 5, 25, 100]
+
+prompt:
+  versioning: semver_changelog_human_approve
+
+environments:
+  dev:
+    human_approval: simulated
+    timeout_multiplier: 2.0
+    trace: full
+    budget: very_low
+    memory: false
+    fallback: inject_failures_for_test
+  staging:
+    human_approval: real
+    timeout_multiplier: 1.0
+    trace: full
+    budget: low
+    memory: false
+    fallback: inject_failures_for_test
+  prod:
+    human_approval: real
+    timeout_multiplier: 1.0
+    trace: required_fields_redact_always
+    budget: as_configured
+    memory: opt_in
+    fallback: real
+
+# b6s-specific routing hints
+b6s:
+  skills_root: skills/
+  features_root: features/
+  spaces_root: .agents/spaces/
+  high_risk_skills_require_approval:
+    - SECURITY-REVIEW
+    - DEVOPS-DEPLOYMENT
+    - DEVOPS-RELEASE-PREP
