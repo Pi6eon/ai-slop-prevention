@@ -56,28 +56,28 @@ Rules:
 ## Worked example (a small feature)
 
 ```markdown
-## Add GET /reward/v1/redeem/genLink
+## Add GET /v1/items/{id}
 
 ### 1. Config — depends on: none
-- [ ] Add onelink.* @Value defaults + feature flag
-- ✅ Done when: service starts with flag off (no behavior change)
+- [ ] Add configuration defaults and a feature flag
+- ✅ Done when: the service starts with the flag off and behavior is unchanged
 
 ### 2. Endpoint layer — depends on: #1
-- [ ] Add OnelinkDeeplinkEndpoint via CommonBEService
-- [ ] Register GenerateDeeplink in common_service_endpoint (deploy note)
-- ✅ Done when: unit test stubs the call and returns a url
+- [ ] Call the downstream through the platform HTTP client
+- [ ] Register the route in the endpoint registry (deploy note)
+- ✅ Done when: a unit test stubs the call and returns a URL
 
-### 3. Transaction + controller — depends on: #2
-- [ ] getGenLink(tv, campaignId, brand, lang) → cache-aside → fallback
-- [ ] GET /genLink returns GenericJsonResponse{genlink,isFallback}
-- ✅ Done when: happy + fallback covered by tests
+### 3. Transaction and controller — depends on: #2
+- [ ] Read-through cache, then the downstream, then the documented fallback
+- [ ] The response uses the platform envelope and covers the fallback
+- ✅ Done when: the success path and the fallback path have tests
 
 ### 4. Verify — depends on: #3
-- [ ] mvn -o test for the touched classes green
-- [ ] on Windows, follow the temporary Surefire locale safeguard in
-      `BACKEND-DEVELOPMENT.md` and prove the POM is restored afterward
-- [ ] remove temp files
-- ✅ Done when: build green, no stray artifacts
+- [ ] Run the repository's tests for the touched classes
+- [ ] On Windows, follow the temporary Surefire locale safeguard in
+      `BACKEND-DEVELOPMENT.md` and prove the build file is restored afterward
+- [ ] Remove temp files
+- ✅ Done when: the build is green and no stray artifacts remain
 ```
 
 ## Relationship to the todo tool

@@ -27,7 +27,7 @@ On any real deliverable, also load [`skills/ai-slop-prevention/ai-slop-preventio
 
 This repository is the workflow, the roles, and the skills. It does not contain application source, steering docs, or per-feature phase folders.
 
-The `{ROLE}-*.md` playbooks were written against a TrueApp CommonBE reference system. Treat them as the procedure. When you apply one in another product, substitute that product's repos, environments, and error-code standard. Do not invent paths, codes, or owners to fill the gap.
+The `{ROLE}-*.md` playbooks are procedures. They do not name a product, a host, or a person. When a step needs a path or a code, take it from the target repository or mark it open.
 
 ## Layout
 

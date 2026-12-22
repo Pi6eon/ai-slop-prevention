@@ -2,7 +2,7 @@
 
 Playbooks for [AI Agent Workflows for Software Development](../README.md). Agents route in `.agents/`, then execute a skill from this folder. Do not copy playbook text into `.agents/`. Link it.
 
-This repository does not contain application source, `.kiro/steering/`, or `features/`. Several role playbooks name a TrueApp CommonBE reference system. Follow the procedure, and stop when a path, error code, or repo is not in the workspace you are actually changing.
+This repository does not contain application source. A playbook that needs a file, a host, or an error code takes it from the target repository or marks it open.
 
 ## Pillars
 
@@ -37,8 +37,8 @@ Load-test and JMeter playbooks live under `load-testing/` and keep their role pr
 ```text
 SYNC ───▶ DESIGN (SDD) ───▶ BUILD ───▶ REVIEW ───────▶ SHIP ───▶ OPERATE
 DEVOPS-   ARCHITECT-SPEC-*   BACKEND-   BACKEND-CODE-    DEVOPS-   DEVOPS-
-CODECOMMIT ARCHITECT-*-      DEVELOPMENT REVIEW          DEPLOYMENT OBSERVABILITY
--SYNC      ANALYSIS                     SECURITY-REVIEW   load-testing/
+SOURCE-   ARCHITECT-*-       DEVELOPMENT REVIEW          DEPLOYMENT OBSERVABILITY
+SYNC      ANALYSIS                      SECURITY-REVIEW   load-testing/
                                          QA-TEST-REVIEW    DEVOPS-INCIDENT-
                                                            INVESTIGATION
 ```
@@ -89,7 +89,7 @@ JMeter scripting is under [`load-testing/`](load-testing/README.md).
 
 | Skill | What it does |
 | --- | --- |
-| [`DEVOPS-CODECOMMIT-SYNC.md`](DEVOPS-CODECOMMIT-SYNC.md) | Clone or refresh source repos. |
+| [`DEVOPS-SOURCE-SYNC.md`](DEVOPS-SOURCE-SYNC.md) | Clone or refresh source repos. |
 | [`DEVOPS-RELEASE-PREP.md`](DEVOPS-RELEASE-PREP.md) | Release-prep artifacts and a quality-gate re-check. |
 | [`DEVOPS-DEPLOYMENT.md`](DEVOPS-DEPLOYMENT.md) | Build, image, deploy, rollback. |
 | [`DEVOPS-OBSERVABILITY.md`](DEVOPS-OBSERVABILITY.md) | Logs, metrics, traces, debugging. |
@@ -133,7 +133,7 @@ JMeter scripting is under [`load-testing/`](load-testing/README.md).
 - **Architect:** `specs-driven-development` → `ARCHITECT-SPEC-DRIVEN-DEVELOPMENT` → `ARCHITECT-SPEC-CREATE` or `ARCHITECT-SPEC-UPDATE`. Phase 4 uses `ARCHITECT-DESIGN-ALIGNMENT`.
 - **Backend:** `BACKEND-DEVELOPMENT` → `BACKEND-CODE-REVIEW` and `BACKEND-BUGS-PROTECTION`. Tune with the three tuning playbooks, then `load-testing/`.
 - **Frontend:** `FRONTEND-API-CONTRACT`, then `BACKEND-CODE-REVIEW` for the contract.
-- **DevOps:** `DEVOPS-CODECOMMIT-SYNC` → `DEVOPS-RELEASE-PREP` → `DEVOPS-DEPLOYMENT` → `DEVOPS-OBSERVABILITY` → `load-testing/DEVOPS-LOADTEST.md`. Incidents: `DEVOPS-INCIDENT-INVESTIGATION`.
+- **DevOps:** `DEVOPS-SOURCE-SYNC` → `DEVOPS-RELEASE-PREP` → `DEVOPS-DEPLOYMENT` → `DEVOPS-OBSERVABILITY` → `load-testing/DEVOPS-LOADTEST.md`. Incidents: `DEVOPS-INCIDENT-INVESTIGATION`.
 - **Security:** `SECURITY-REVIEW` before a production-like environment.
 - **QA:** `QA-TEST-REVIEW` and `QA-BUG-REVIEW`.
 - **Support:** `SUPPORT-SERVICE-CATALOGUE`.

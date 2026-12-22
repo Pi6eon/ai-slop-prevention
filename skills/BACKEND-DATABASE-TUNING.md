@@ -1,7 +1,7 @@
 # Skills — Database Tuning Playbook
 
 > **Purpose:** Reusable skill for diagnosing and fixing database performance in
-> `trueapp-commonbe-*` services — PostgreSQL (RDS, multi-datasource incl.
+> services — PostgreSQL (RDS, multi-datasource incl.
 > master/read-replica) and MongoDB — via indexing, query analysis, JPA fetch
 > tuning, connection-pool sizing, and pagination/batching. Measure first, change
 > one thing, re-measure.
@@ -11,7 +11,7 @@
 > - `BACKEND-APPLICATION-TUNING.md` — the app/JVM tier (pools, threads, GC) around the DB calls.
 > - `DEVOPS-INCIDENT-INVESTIGATION.md` — when a slow query is the incident.
 > - `DEVOPS-OBSERVABILITY.md` — where latency/pool metrics come from.
-> - Source of truth: `steering/tech.md` (JPA/Hibernate, datasources), `skills/database/*.sql` (DDL snapshots).
+> - Source of truth: the target repository's conventions (JPA/Hibernate, datasources), the target schema (DDL snapshots).
 
 ## When to Use
 
@@ -64,7 +64,7 @@
 
 ### 7. Data lifecycle (scale over time)
 - Large/growing tables need archival/cleanup (batched, off-peak) — see
-  `steering/schedule-jobs-maintenance.md`; unbounded growth degrades every query.
+  the target repository's conventions; unbounded growth degrades every query.
 
 ### 8. Verify the win
 - Re-run `EXPLAIN (ANALYZE)` and the endpoint; confirm plan changed (index used,
@@ -92,5 +92,5 @@
 ## Quick reference
 
 - Plan analysis: `EXPLAIN (ANALYZE, BUFFERS) …`; Mongo `db.coll.find(…).explain("executionStats")`.
-- DDL snapshots: `skills/database/*.sql`. Datasources/ORM: `steering/tech.md`.
-- Cache alternative: `BACKEND-CACHE-TUNING.md`. Cleanup jobs: `steering/schedule-jobs-maintenance.md`.
+- DDL snapshots: the target schema. Datasources/ORM: the target repository's conventions.
+- Cache alternative: `BACKEND-CACHE-TUNING.md`. Cleanup jobs: the target repository's conventions.

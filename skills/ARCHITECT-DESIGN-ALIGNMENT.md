@@ -13,8 +13,8 @@
 > - `BACKEND-CODE-REVIEW.md` — the other half of Phase 4; owns the full report file.
 > - `SECURITY-REVIEW.md` — the security gate for auth/secret/PII changes.
 > - `ARCHITECT-WORKFLOW-ANALYSIS.md` / `ARCHITECT-STATE-MACHINE-ANALYSIS.md` — the sequence/state models you validate against.
-> - Canonical format: `.kiro/skills/aidlc-code-review` (Design Alignment Review + Risks tables).
-> - Conventions: `steering/framework-core-usage.md`, `steering/structure.md`, `steering/sequence-diagram-convention.md`, `steering/no-guessing.md`.
+> - Canonical format: this skill's review report (Design Alignment Review + Risks tables).
+> - Conventions: the target repository's conventions, the target repository's conventions.
 
 ## When to Use
 
@@ -26,23 +26,23 @@
 
 ## Inputs
 
-- Design: `trueapp-documents-aidlc/{SQUAD}/{feature}/phase1-2/design.md` + `design/*`
+- Design: the feature specification folder + `design/*`
   (API spec, data model, sequence diagrams, integration), architecture diagrams.
-- The Phase 3 hand-off in `features/{SQUAD}/{feature}/phase3/`:
+- The Phase 3 hand-off in `the feature folder/phase3/`:
   `PHASE3-VERIFIED-OUTPUT.md` and the `*-IMPLEMENTATION-CODE.md` / `*-SPECS-VERIFY.md` deliverables.
-- The **real code** in `trueapp-developments/trueapp-commonbe-*` — the source of
+- The **real code** in `the target service repository*` — the source of
   truth for packages, class names, and signatures (docs describe intent).
-- Additional context: `/docs`, `/skills`, `/steering`.
+- Additional context: `skills/` and the target repository's conventions.
 
 ## Sample prompt
 
 ```text
-Act as Solution Architect from Silicon Valley. Validate the implementation of
-{feature} in trueapp-commonbe-<service> against its design.
+Validate the implementation of
+{feature} in the service against its design.
 
 Trace each design artifact (components, data model, API spec, sequence flow,
 integration) to the actual class/field/endpoint that implements it. Use the real
-code as source of truth and /steering for conventions. For every claim give a
+code as source of truth and the target repository's conventions. For every claim give a
 verdict — ✅ MATCH / ⚠️ DIVERGE (with reason) / ❌ MISSING / ➕ EXTRA — with the
 file and line. Classify each material gap by severity and its Phase-5 gate impact,
 then produce the Design Alignment Review for phase4/code-review-report.md and,
@@ -58,9 +58,9 @@ beyond the design — confirm it's wanted).
 
 ### 1. API contract
 - Path, method, and version match the API spec (`/<svc>/v1/…`; breaking shape → new `v2/v3`, not silent change).
-- Request/response fields match names, types, and the `GenericJsonResponse<T>` envelope.
+- Request/response fields match names, types, and the `the platform response envelope` envelope.
 - Status/error codes match the `S/B/T-<SVC>-#####` scheme the design declared; DB-mapped codes have seed rows (flag as a deploy prerequisite if not).
-- Auth model matches (`@CustomerProfile`, guest handling) — identity from the token, not the body.
+- Auth model matches (`the platform's authenticated-caller binding`, guest handling) — identity from the token, not the body.
 
 ### 2. Data model
 - Entities/columns/types/relationships/indexes match `design/data-model.md`.
@@ -68,12 +68,12 @@ beyond the design — confirm it's wanted).
 
 ### 3. Sequence flow
 - The runtime call order matches the design sequence diagram (controller → transaction → service/endpoint), including cache-aside, fallback, and error branches.
-- Integration-boundary hops use the wrapper the design assumed (`APIGWService` / `CommonBEService` / `ExternalService` / `ProxyService`), and routing is registry-based (`common_service_endpoint`), not a hardcoded base-url.
+- Integration-boundary hops use the wrapper the design assumed (`the gateway client` / `the internal service client` / `ExternalService` / `ProxyService`), and routing is registry-based (`the endpoint registry`), not a hardcoded base-url.
 - Highlighted (🔴/🟡) integrations from the design are actually present.
 
 ### 4. Components & structure
-- Package/class layering matches `design/components.md` and `steering/structure.md`; no layer skipped (e.g. controller calling an HTTP wrapper directly).
-- Framework-core patterns applied where the design relies on them (`@TransactionLog`, `@EndpointLog`, `RedisService`).
+- Package/class layering matches `design/components.md` and the target repository's conventions; no layer skipped (e.g. controller calling an HTTP wrapper directly).
+- platform patterns applied where the design relies on them (`@TransactionLog`, `@EndpointLog`, `the cache client`).
 
 ### 5. Integration & config
 - External dependencies, timeouts, and feature flags match the design; new config keys have safe defaults.
@@ -150,6 +150,6 @@ this is the promoted, severity-annotated form of `*-SPECS-VERIFY.md`.
 
 - Full Phase 4 report + risks: `BACKEND-CODE-REVIEW.md` → `phase4/code-review-report.md`.
 - Sequence/state models: `ARCHITECT-WORKFLOW-ANALYSIS.md`, `ARCHITECT-STATE-MACHINE-ANALYSIS.md`.
-- Conventions: `steering/framework-core-usage.md`, `steering/structure.md`, `steering/sequence-diagram-convention.md`.
-- Canonical format: `.kiro/skills/aidlc-code-review` (§2 Design Alignment Review).
+- Conventions: the target repository's conventions, the target repository's conventions.
+- Canonical format: this skill's review report (§2 Design Alignment Review).
 - Pipeline & gates: `LEAD-PHASE-PIPELINE.md`.

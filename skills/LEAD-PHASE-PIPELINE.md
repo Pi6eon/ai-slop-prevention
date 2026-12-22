@@ -17,9 +17,9 @@
 > - `QA-TEST-REVIEW.md` / `QA-BUG-REVIEW.md` — Phase 4: test-coverage judgement.
 > - `DEVOPS-RELEASE-PREP.md` — Phase 5A/5B: MOP, checklist, HOTO, x-func.
 > - `DEVOPS-DEPLOYMENT.md` — Phase 5: the actual EKS build/rollout/rollback.
-> - Canonical skills (source of the artifact formats): `.kiro/skills/aidlc-implement`,
->   `.kiro/skills/aidlc-code-review`, `.kiro/skills/aidlc-deploy`.
-> - Process spec: `/docs/ai-sdlc-process-flow.md`; conventions: `/steering`.
+> - Canonical skills (source of the artifact formats): `the implementation notes in this pipeline`,
+>   this skill's review report, `the release checklist in this skill`.
+> - Process: this file. Conventions: the target repository, when the task has one.
 
 ## When to Use
 
@@ -34,12 +34,12 @@
 ## The output structure (per feature)
 
 Every feature owns a folder under its squad; each downstream phase writes into
-its **own sibling sub-folder**. `{FULL_SQUAD_NAME}` is the squad (e.g. `LUNAR`);
+its **own sibling sub-folder**. `{FULL_SQUAD_NAME}` is the squad (e.g. `the program`);
 `{feature}` is the exact feature folder name mirrored from
-`trueapp-documents-aidlc/{FULL_SQUAD_NAME}/{feature}`.
+the feature specification folder.
 
 ```
-trueapp-developments/features/{FULL_SQUAD_NAME}/{feature}/
+the target repository/the feature folder/
 ├── phase3/                     # Phase 3 — Development (the as-built working set)
 │   ├── *-ANALYSIS.md · *-JIRA-CARDS.md · *-USE-CASES-TESTS.md      # design deliverables
 │   ├── *-IMPLEMENTATION-CODE.md · *-SPECS-VERIFY.md · *-SUMMARY.md  # build record (as-built)
@@ -56,13 +56,13 @@ trueapp-developments/features/{FULL_SQUAD_NAME}/{feature}/
 │   └── ITSM_CR{no}.txt · DeploymentSummary_CR{no}.csv
 ├── phase5B/                    # Phase 5B — Production (always)
 │   └── checklist.md · hoto.md · mop.md · x-func.md
-└── specs/                      # canonical design docs (mirrors trueapp-documents-aidlc)
+└── specs/                      # canonical design docs (mirrors the service)
 ```
 
 > **Feature-scoped vs CR-scoped.** These `phase5A/`/`phase5B/` folders are the
 > **feature's** deployment-readiness working set. When a CR is assembled, the
 > canonical `aidlc-deploy` skill emits the **CR-scoped** package under
-> `.kiro/trueapp-documents-deployment/trueapp-documents-{preprod|prod}/{date}_{CR}_…/`.
+> the release folder.
 > Keep them consistent — the feature folder is the source, the CR folder is the
 > release bundle. See `DEVOPS-RELEASE-PREP.md`.
 
@@ -78,7 +78,7 @@ trueapp-developments/features/{FULL_SQUAD_NAME}/{feature}/
 | **5A Pre-Prod** (cloud) | `phase5/deploy-scope.md` | SA → `DEVOPS-RELEASE-PREP` §5A → `DEVOPS-DEPLOYMENT` | `phase5A/{checklist,mop,…}` | preprod validated (regression) |
 | **5B Production** (all) | `phase5A` result (cloud) / scope (on-prem) | SA + DevOps → `DEVOPS-RELEASE-PREP` §5B | `phase5B/{checklist,hoto,mop,x-func}` | HOTO approved + CAB |
 
-Phase-3 tasks & benefits (scaffold, design-driven code, framework-core patterns,
+Phase-3 tasks & benefits (scaffold, design-driven code, platform patterns,
 unit tests from correctness properties, real-time design validation) are owned by
 `BACKEND-DEVELOPMENT`; this skill only requires that Phase 3 **ends** with the
 verified output below.
@@ -102,13 +102,13 @@ asserted**. It is the single artifact Phase 4 and Phase 5 build on.
    authoritative pass is Phase 4): matches, deliberate divergences (with reason),
    known gaps. Reference the `*-SPECS-VERIFY.md` if one exists.
 5. **Deploy-time prerequisites** — everything the code needs at deploy that isn't
-   in the jar: endpoint-registry rows (`common_service_endpoint`), config/secret
+   in the jar: endpoint-registry rows (`the endpoint registry`), config/secret
    keys, DB migrations / seed rows (error-mapping, system-config). This becomes
    Phase 5's Pre-Activities.
 6. **Residual risk / follow-ups** — tracked tickets for anything deferred, so
    Phase 4 can weigh them and Phase 5 can gate on them.
 
-> Framework-core is a private artifact — verify with the **offline** build
+> the platform library is a private artifact — verify with the **offline** build
 > (`mvn -o …`); see `BACKEND-DEVELOPMENT.md`. Content search can't see
 > git-ignored source, so read files directly to confirm signatures.
 
@@ -138,11 +138,8 @@ open. Bug-fix JIRA tickets with no aidlc docs skip the review gate (nothing to c
 
 - **Evidence over assertion.** Every phase output states *what was checked and
   observed*. "Tests pass" without the command + count is not evidence.
-- **Reference, don't duplicate.** The artifact **formats** are owned by the
-  canonical skills (`aidlc-code-review`, `aidlc-deploy`) and the conventions live
-  in `/steering`. This pipeline links to them; it doesn't restate them.
-- **One feature, one trail.** `{feature}` is identical across
-  `trueapp-documents-aidlc/{SQUAD}/` and `features/{SQUAD}/` — never fork the name.
+- **Reference, don't duplicate.** Review and release formats live in `BACKEND-CODE-REVIEW.md`, `ARCHITECT-DESIGN-ALIGNMENT.md`, and `DEVOPS-RELEASE-PREP.md`.
+- **One feature, one name.** Use the same feature name in the spec folder and the feature folder.
 - **Prerequisites are first-class.** The most common "green in UAT, 500 in PROD"
   cause is a missing registry row / config key. If Phase 3 found one, it lands in
   §5 of the hand-off and again in the Phase 5 MOP Pre-Activities.
@@ -158,7 +155,7 @@ open. Bug-fix JIRA tickets with no aidlc docs skip the review gate (nothing to c
 - [ ] `phase5/deploy-scope.md` present: target detected, release bundle listed, gate summarised.
 - [ ] Cloud: `phase5A/` complete and regression-validated. On-prem: marked N/A.
 - [ ] `phase5B/` complete (checklist + hoto + mop + x-func); HOTO ready to publish.
-- [ ] Folder names mirror `trueapp-documents-aidlc/{SQUAD}/{feature}` exactly.
+- [ ] Folder names mirror the feature specification folder exactly.
 
 ## Quick reference
 
@@ -172,5 +169,5 @@ open. Bug-fix JIRA tickets with no aidlc docs skip the review gate (nothing to c
 | Deploy prep 5A/5B | `DEVOPS-RELEASE-PREP.md` → `phase5A/`, `phase5B/` |
 | Actual EKS rollout | `DEVOPS-DEPLOYMENT.md` |
 | Plan the steps | `LEAD-TASK-STEPPER.md` |
-| Canonical formats | `.kiro/skills/aidlc-{implement,code-review,deploy}` |
-| Process spec | `/docs/ai-sdlc-process-flow.md` |
+| Canonical formats | `the phase pipeline, code review, and release-prep skills` |
+| Process | `LEAD-PHASE-PIPELINE.md` |

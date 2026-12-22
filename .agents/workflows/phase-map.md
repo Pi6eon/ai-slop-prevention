@@ -17,12 +17,12 @@
 | Space | Writes / reads | Gate before leaving |
 |-------|----------------|---------------------|
 | `think` | Decision brief in `artifacts/` or feature docs | Recommendation + rejected alternatives |
-| `design` | `features/.../specs` / design deliverables | Spec completeness + error-code fit |
+| `design` | Specs in the feature folder | Spec completeness. No invented error codes |
 | `analyze` | Analysis memos, sequences | Code-backed evidence (no guesses) |
-| `plan` | Task stepper, RACI, phase checklist | Owners + deadlines + risk flags |
-| `develop` | `features/.../phase3/` + service code | Build+tests green → `PHASE3-VERIFIED-OUTPUT.md` |
-| `test` | `features/.../phase4/` | 0 unresolved 🔴 Critical |
-| `deliver` | `features/.../phase5{,A,B}/` | CAB / human approval for prod |
+| `plan` | Task stepper, RACI, phase checklist | Owners, deadlines, and risk flags |
+| `develop` | Service code and phase 3 evidence in the feature folder | Build and tests green |
+| `test` | Phase 4 notes in the feature folder | No unresolved critical findings |
+| `deliver` | Phase 5, 5A, and 5B notes in the feature folder | Human approval before production |
 
 ## Skill routing by space
 

@@ -1,7 +1,7 @@
 # Skills — State Machine Analysis Playbook
 
 > **Purpose:** Reusable skill that drives Kiro to model and verify the
-> **state machines** behind status-driven flows in `trueapp-commonbe-*` —
+> **state machines** behind status-driven flows in the services —
 > task-polling (`task_box`), payment/subscription/redeem statuses, favorite
 > fav/unfav, SIM/termination flows, etc. Produce the states, events,
 > transitions, guards, and invariants, then check the **code actually enforces
@@ -10,8 +10,8 @@
 > **Companions:**
 > - `ARCHITECT-WORKFLOW-ANALYSIS.md` — the flow that drives the transitions.
 > - `BACKEND-BUGS-PROTECTION.md` — the concurrency/idempotency rules a state machine relies on.
-> - `steering/schedule-jobs-maintenance.md` — task polling states + cron docs.
-> - `steering/framework-core-usage.md` — `TaskPollingService`, `setIfAbsent` lock, `FOR UPDATE SKIP LOCKED`.
+> - the target repository's conventions — task polling states + cron docs.
+> - the target repository's conventions — `TaskPollingService`, `setIfAbsent` lock, `FOR UPDATE SKIP LOCKED`.
 
 ## When to Use
 
@@ -19,7 +19,7 @@
 - Designing a new stateful flow, or auditing an existing one for illegal
   transitions, stuck states, or race conditions across pods.
 
-## Reference model — framework-core task polling
+## Reference model — the platform task polling
 
 The clearest in-repo example (use as the shape). `TaskPollingService` selects
 tasks with `FOR UPDATE SKIP LOCKED`, takes a Redis `setIfAbsent` lock per task
@@ -65,9 +65,9 @@ implicitly **forbidden**:
 
 ### 5. Verify the code enforces it
 - **Illegal transitions blocked?** Transition code checks current state before writing (e.g. `UPDATE … WHERE id=? AND status=?`), not a blind `SET status`.
-- **Concurrency:** multi-pod flows use `FOR UPDATE SKIP LOCKED` and/or `setIfAbsent` lock (framework-core), or optimistic `@Version` — otherwise two pods can both transition.
+- **Concurrency:** multi-pod flows use `FOR UPDATE SKIP LOCKED` and/or `setIfAbsent` lock (the platform), or optimistic `@Version` — otherwise two pods can both transition.
 - **Idempotency & stale events:** out-of-order/duplicate events (e.g. client timestamp older than stored) are rejected or no-op (the favorite "stale request" rule).
-- **Timeouts/stuck states:** is there recovery for an instance stuck in a non-terminal state (e.g. PROCESSING after a crash)? cron/cleanup? (`steering/schedule-jobs-maintenance.md`)
+- **Timeouts/stuck states:** is there recovery for an instance stuck in a non-terminal state (e.g. PROCESSING after a crash)? cron/cleanup? (the target repository's conventions)
 - **Retry bounds:** retries capped; no infinite requeue.
 
 ### 6. Diagram + report
@@ -92,7 +92,7 @@ stateDiagram-v2
 - **Guard the write.** Prefer conditional `UPDATE … WHERE status = <expected>` (compare-and-set) over read-then-write.
 - **Multi-pod is the default here.** Any status change without a lock/version is a race until proven otherwise (`BACKEND-BUGS-PROTECTION.md`).
 - **Terminal is terminal.** Reopening a terminal state usually means a new instance, not a back-transition.
-- If cron/interval or task states change, update `trueapp_all_schudule_jobs.md` (`steering/schedule-jobs-maintenance.md`).
+- If cron/interval or task states change, update `the schedule inventory` (the target repository's conventions).
 
 ## Definition of Done
 
@@ -104,6 +104,6 @@ stateDiagram-v2
 
 ## Quick reference
 
-- Task model: `steering/framework-core-usage.md` (TaskPollingService/TaskHandler/TaskResult).
+- Task model: the target repository's conventions (TaskPollingService/TaskHandler/TaskResult).
 - Concurrency rules: `BACKEND-BUGS-PROTECTION.md`.
-- Schedule/cron docs: `steering/schedule-jobs-maintenance.md`.
+- Schedule/cron docs: the target repository's conventions.

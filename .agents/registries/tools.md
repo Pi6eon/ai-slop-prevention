@@ -7,7 +7,7 @@ notes here as they stabilize. Default permission: **read_only**.
 |------|-------|-------|
 | Workspace file read/write | this repo (`.agents`, `skills`) and the target product repo when one is open | Never write secrets |
 | Shell (build/test) | the target repo's build tool | Prefer the flags the matching role playbook documents |
-| Source sync | only when `skills/DEVOPS-CODECOMMIT-SYNC.md` matches the remotes you actually have | Do not invent a remote |
+| Source sync | only when `skills/DEVOPS-SOURCE-SYNC.md` matches the remotes you actually have | Do not invent a remote |
 | `gh` | GitHub remotes, when present | |
 | Browser / MCP | as available in the session | Config sandbox defaults to network deny |
 | External APIs | production systems | High risk. Human approval. Prefer read and docs over a live mutation |
@@ -18,4 +18,4 @@ _None yet._
 
 ## Health
 
-Before Execute: confirm the files the skill cites exist. If a product repo is missing, stop (`prepare.on_missing`). Do not assume `features/` or steering docs are in this repository.
+Before Execute: confirm the files the skill cites exist. If the target repository is missing, stop (`prepare.on_missing`). Do not assume a feature folder or a conventions doc is in this repository.

@@ -17,7 +17,7 @@ Standard packet when passing work between agents, or agent → human.
 - blockers:
 - assumptions:
 - next_action:   # exact, single next step
-- artifacts:     # paths under artifacts/ or features/
+- artifacts:     # paths under artifacts/ or the feature folder
 - skills_used:
 - config_version: 1.0.0
 - needs_approval: true|false

@@ -1,7 +1,7 @@
 # Skills — Problem / Issue Investigation Playbook
 
 > **Purpose:** A disciplined method for investigating a reported problem in a
-> `trueapp-commonbe-*` service — triage, reproduce, isolate the failing layer,
+> the services service — triage, reproduce, isolate the failing layer,
 > find root cause with evidence, mitigate, and capture the follow-up — so issues
 > are resolved by diagnosis, not guesswork. `DEVOPS-OBSERVABILITY.md` is the toolbox;
 > this is the method that uses it.
@@ -34,13 +34,13 @@ Walk the `WORKFLOW-ANALYSIS` path and ask "is it broken **here** or downstream?"
 - **App up?** pods Ready / no crash-loop; `actuator/health`.
 - **Transaction log** (`@TransactionLog`): `srvStatus=false` points at a failing
   endpoint call → open the matching `@EndpointLog` (URL, timing, status).
-- **Dependency:** upstream APIGW/SB (timeout/non-2xx?), Redis (miss/down?),
+- **Dependency:** the gateway or a downstream (timeout/non-2xx?), Redis (miss/down?),
   DB (error/slow/lock?), config/secret (env var missing?).
 - Narrow to a single layer before theorizing about cause.
 
 ### 4. Root cause (evidence, not hunch)
 - State the cause with the log line / metric / query that proves it.
-- Common classes: bad/missing config or `common_service_endpoint` row; upstream
+- Common classes: bad/missing config or `the endpoint registry` row; upstream
   degradation; cache staleness/collision; illegal state transition / race (multi-pod);
   null/blank not handled; wrong datasource; recent deploy regression.
 - Distinguish **trigger** (what set it off) from **root cause** (why the code allowed it).
@@ -64,21 +64,21 @@ Walk the `WORKFLOW-ANALYSIS` path and ask "is it broken **here** or downstream?"
 
 | Symptom | Look first | Likely causes |
 |---------|-----------|---------------|
-| 5xx spike after deploy | recent change + transaction logs | regression; missing env var / `common_service_endpoint` row |
+| 5xx spike after deploy | recent change + transaction logs | regression; missing env var / `the endpoint registry` row |
 | Slow endpoint | `@EndpointLog` timings, Grafana, DB | upstream timeout; N+1 / missing index (`BACKEND-DATABASE-TUNING.md`); pool exhaustion |
 | Wrong/stale data | cache keys + DB row | cache collision/stale TTL (`BACKEND-CACHE-TUNING.md`); missing invalidation |
 | Intermittent / only under load | metrics + concurrency | race / missing lock (multi-pod); pool limits |
-| 401/403 | authproxy + token | token/scope; endpoint exposed wrong; JWT validation (`SECURITY-REVIEW.md`) |
+| 401/403 | the auth gateway + token | token/scope; endpoint exposed wrong; JWT validation (`SECURITY-REVIEW.md`) |
 | Stuck status | state machine | missing transition/guard, no stuck-state recovery (`ARCHITECT-STATE-MACHINE-ANALYSIS.md`) |
 
 ## Guardrails & lessons
 
-- **Evidence before edits.** Don't change code until a log/metric/query proves the cause — `steering/no-guessing.md`.
+- **Evidence before edits.** Don't change code until a log/metric/query proves the cause — the target repository's conventions.
 - **Mitigate first for high-sev**, root-cause second; a fast rollback/flag beats a slow perfect fix during an incident.
 - **Degraded ≠ down.** A fallback/`null` under upstream stress may be by design — confirm against the contract before escalating.
 - **Change one thing at a time** and re-measure; don't shotgun fixes.
 - **Long/interactive commands** (log tails, watches) are for a human terminal; snapshot evidence rather than blocking an automated run.
-- Redact MSISDN/tokens/PII from any pasted evidence.
+- Redact phone number/tokens/PII from any pasted evidence.
 
 ## Definition of Done
 

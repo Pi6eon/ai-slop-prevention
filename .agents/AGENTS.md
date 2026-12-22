@@ -17,7 +17,7 @@ This repository holds the **workflow**: orchestration under `.agents/`, and the 
 | `skills/canonical-keyword-vocabulary/` | Naming grammar for APIs, jobs, and data operations |
 | `.agents/` | Routing, config, task ledger, spaces, evals |
 
-It does **not** contain application source or per-feature phase folders. Role playbooks often name a TrueApp CommonBE reference layout (`trueapp-developments/`, `features/{squad}/{feature}/`, `steering/`). Those paths are the reference, not files in this repo. If the task is about another product, use that product's tree. If a cited file is missing, stop and report it.
+It does **not** contain application source or per-feature phase folders. If a skill cites a file that is not here, stop and name the missing path. Do not fill the gap from memory of another system.
 
 ## Goals
 

@@ -1,7 +1,7 @@
 # Skills — Bugs Protection Playbook
 
 > **Purpose:** The defensive-engineering patterns that stop bugs from entering
-> `trueapp-commonbe-*` code in the first place — and the regression tests that
+> the services code in the first place — and the regression tests that
 > keep them out. It's the "what good looks like" checklist behind
 > `BACKEND-CODE-REVIEW.md`, distilled from the recurring failure modes in this codebase.
 >
@@ -9,7 +9,7 @@
 > - `BACKEND-CODE-REVIEW.md` — where these checks are applied to a diff.
 > - `ARCHITECT-STATE-MACHINE-ANALYSIS.md` — concurrency/idempotency for stateful flows.
 > - `DEVOPS-INCIDENT-INVESTIGATION.md` — when a bug already escaped.
-> - Source of truth: `steering/framework-core-usage.md`, `steering/no-guessing.md`.
+> - Source of truth: the target repository's conventions.
 
 ## When to Use
 
@@ -28,15 +28,15 @@
 - Treat every external value (request field, JWT claim, upstream body, cache hit,
   DB row) as possibly null/blank; validate before use.
 - Blank vs null vs missing are different — handle the one the contract specifies
-  (e.g. blank `campaignId` → `B-RWD-40001`, not a NPE).
+  (for example a blank id returns the documented validation error, not a null pointer).
 
 ### 3. Use the framework, not raw substitutes
-- HTTP via `APIGWService`/`CommonBEService`/`ExternalService`/`ProxyService`
+- HTTP via `the gateway client`/`the internal service client`/`ExternalService`/`ProxyService`
   (correct one for the target), **not** raw `RestTemplate`/`WebClient`.
-- Cache via `RedisService`; JWT via `JwtService`/`@CustomerProfile`; crypto via
-  `DataUtil`. Rolling your own re-introduces solved bugs (token refresh, pooling,
+- Cache via `the cache client`; JWT via `the token verifier`/`the platform's authenticated-caller binding`; crypto via
+  `the platform crypto helper`. Rolling your own re-introduces solved bugs (token refresh, pooling,
   key prefixing, IV handling).
-- Outbound URL/timeout from `common_service_endpoint` — never hardcode a base URL.
+- Outbound URL/timeout from `the endpoint registry` — never hardcode a base URL.
 
 ### 4. Idempotency & stale-request handling
 - Write operations tolerate replays: same request twice = same end state, not a
@@ -70,7 +70,7 @@
 
 ### 9. Error mapping & no leakage
 - Map to the `S/B/T-<SVC>-#####` contract; new codes have their mapping rows.
-- No secrets, tokens, MSISDN, or stack traces in messages/logs (`SECURITY-REVIEW.md`).
+- No secrets, tokens, phone number, or stack traces in messages/logs (`SECURITY-REVIEW.md`).
 
 ### 10. Test-induced bugs (Mockito/JUnit)
 - Matchers are consistent (all-matcher **or** all-raw) — the classic
@@ -84,7 +84,7 @@
   that test is the guard against reintroduction.
 - New feature: cover **happy + degradation/error** paths (the error paths are
   where the bugs hide).
-- Keep `mvn -o test` green for touched classes before merge (offline; framework-core
+- Keep `mvn -o test` green for touched classes before merge (offline; the platform
   is a private artifact — build with `-o` against `~/.m2`). On Windows, follow
   the mandatory temporary Surefire locale procedure in `BACKEND-DEVELOPMENT.md`
   and verify its POM change is removed after the test run.
@@ -95,7 +95,7 @@
   reject invalid input with the right business code.
 - **Assume multi-pod + retries + out-of-order** by default; prove otherwise.
 - **Match reality over the doc** — verify signatures in the real code
-  (`steering/no-guessing.md`); content search can't see git-ignored source, so read files.
+  (the target repository's conventions); content search can't see git-ignored source, so read files.
 - **A fix without a regression test is unfinished.**
 
 ## Definition of Done
@@ -110,4 +110,4 @@
 ## Quick reference
 
 - Reviewer counterpart: `BACKEND-CODE-REVIEW.md`. Security depth: `SECURITY-REVIEW.md`.
-- Patterns: `steering/framework-core-usage.md`.
+- Patterns: the target repository's conventions.

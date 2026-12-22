@@ -1,9 +1,9 @@
 # Skills — Cache Tuning Playbook
 
 > **Purpose:** Reusable skill for getting Redis caching right and fast in
-> `trueapp-commonbe-*` services — key design, TTL strategy, cache-aside
+> services — key design, TTL strategy, cache-aside
 > correctness, stampede/lock protection, invalidation, and hit-rate/memory
-> health — using framework-core `RedisService` / `ProxyService`, not raw
+> health — using `the cache client` / `ProxyService`, not raw
 > `RedisTemplate`.
 >
 > **Companions:**
@@ -11,7 +11,7 @@
 > - `BACKEND-APPLICATION-TUNING.md` — the app/JVM tier (pools, threads, GC) that hosts the cache calls.
 > - `BACKEND-BUGS-PROTECTION.md` — cache-aside + lock correctness rules.
 > - `DEVOPS-INCIDENT-INVESTIGATION.md` — stale/wrong-data incidents.
-> - Source of truth: `steering/framework-core-usage.md` (`RedisService`, `ProxyService`, `RedisConst`).
+> - Source of truth: the target repository's conventions (`the cache client`, `ProxyService`, `RedisConst`).
 
 ## When to Use
 
@@ -28,11 +28,9 @@
   cache for a flaky upstream (cache key = XXH3 of the `mapHashKey`).
 
 ### 2. Key design
-- Use `RedisService` — it auto-prefixes `{app.domain}-{app.zone}:` so keys are
+- Use `the cache client` — it auto-prefixes `{app.domain}-{app.zone}:` so keys are
   env/domain-scoped; don't hand-build that prefix.
-- Namespaced, collision-free pattern: `<feature>:<entity>:{id}` (e.g.
-  `onelink:campaign:{campaignId}`). Include every field that changes the value
-  (**brand, lang, itemMapping**) or you'll serve one user's variant to another.
+- Namespaced, collision-free pattern: `<feature>:<entity>:{id}`. Include every field that changes the value or one caller receives another caller's variant.
 - Keep keys bounded/predictable so they can be found and invalidated.
 
 ### 3. TTL strategy
@@ -47,13 +45,13 @@
 ### 4. Cache-aside correctness
 - Read: cache hit → return; miss → load from source → **backfill** → return.
 - A Redis failure **degrades to the source**, never throws to the client
-  (`RedisService` calls wrapped; return null/skip cache on error).
+  (`the cache client` calls wrapped; return null/skip cache on error).
 - Write/update: update source, then invalidate or refresh the key — don't leave
   a stale value. Choose invalidate-on-write vs short-TTL per data.
 
 ### 5. Stampede / thundering herd
 - For expensive regeneration on a hot key, guard the rebuild with
-  `RedisService.setIfAbsent(lockKey, …, ttl)` (distributed lock) so one pod
+  `the cache client.setIfAbsent(lockKey, …, ttl)` (distributed lock) so one pod
   regenerates while others wait/serve stale — prevents a miss storm hammering
   the DB/upstream across pods.
 
@@ -83,18 +81,18 @@
 - **TTL everything.** A key without a TTL is a memory leak and a staleness trap.
 - **One rebuild, not N.** Use `setIfAbsent` locks for hot-key regeneration across pods.
 - **Don't cache the un-cacheable** — freshness-critical or auth data.
-- Use `RedisService` (auto-prefix, safe ops), not raw `RedisTemplate`.
+- Use `the cache client` (auto-prefix, safe ops), not raw `RedisTemplate`.
 
 ## Definition of Done
 
 - [ ] Cacheability decision justified (read-heavy, staleness-tolerant).
-- [ ] Keys via `RedisService`, namespaced, include all variant fields; TTL deliberate (incl. negative cache).
+- [ ] Keys via `the cache client`, namespaced, include all variant fields; TTL deliberate (incl. negative cache).
 - [ ] Cache-aside with backfill; Redis failure degrades to source, never 5xx.
 - [ ] Hot-key regeneration guarded (`setIfAbsent`); invalidation path documented.
 - [ ] Hit rate / memory / evictions checked; latency + DB load improved, no staleness regression.
 
 ## Quick reference
 
-- APIs: `steering/framework-core-usage.md` (`RedisService.setIfAbsent/checkKeyExist/getKeyWithoutDomainAndZone`, `ProxyService`).
+- APIs: the target repository's conventions (`the cache client.setIfAbsent/checkKeyExist/getKeyWithoutDomainAndZone`, `ProxyService`).
 - Inspect: `redis-cli --tls INFO memory | keyspace`, `TTL <key>`, `GET/ZRANGE <key>`.
 - DB counterpart: `BACKEND-DATABASE-TUNING.md`. Incidents: `DEVOPS-INCIDENT-INVESTIGATION.md`.

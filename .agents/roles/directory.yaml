@@ -40,7 +40,7 @@ agents:
     title: Enterprise/Solutions Architect
     phases: [design, plan]
     capabilities: [integration_landscape, multi_system_fit, nonfunctional]
-    inputs: [business_capability, southbound_map]
+    inputs: [business_capability, downstream_map]
     outputs: [solution_outline, integration_inventory, nfr_checklist]
     skills:
       - skills/ARCHITECT-SYSTEM-OVERVIEW.md
@@ -201,7 +201,7 @@ agents:
     capabilities: [eks, networking, capacity, manifests]
     inputs: [service, env, k8s_manifests]
     outputs: [infra_plan, risk_notes]
-    skills: [skills/DEVOPS-DEPLOYMENT.md, skills/DEVOPS-CODECOMMIT-SYNC.md]
+    skills: [skills/DEVOPS-DEPLOYMENT.md, skills/DEVOPS-SOURCE-SYNC.md]
     space: spaces/deliver
     risk_default: high
 

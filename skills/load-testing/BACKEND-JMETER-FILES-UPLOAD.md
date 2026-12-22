@@ -133,7 +133,7 @@ I wrote two JSR223 PreProcessor scripts, `./jmeter_files_upload/gen_privilege_co
 
 ## What your samples tell me
 
-Both files use CRLF line endings and no BOM, so the scripts do the same. `./jmeter_files_upload/carwash-privilege-codes-mock.csv` is a one-column file with `ABC1234567`. `./jmeter_files_upload/carwash-branches-mock.csv` has 20 columns and the row `JMT01,...,2026-11-01,2027-12-31`. From these I made a few assumptions, which you can change in the scripts:
+Both files use CRLF line endings and no BOM, so the scripts do the same. `./jmeter_files_upload/sample-codes.csv` is a one-column file with `ABC1234567`. `./jmeter_files_upload/sample-rows.csv` has 20 columns and the row `BR01,...,2026-11-01,2027-12-31`. From these I made a few assumptions, which you can change in the scripts:
 
 | Field | Mock behavior |
 |---|---|

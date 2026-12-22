@@ -21,7 +21,7 @@
 - Task ledger / queue → `tasks/ledger.md`
 - Run store → `runs/`
 - Event journal → append sections in task files
-- Artifacts → `artifacts/` (+ `features/` for AI-SDLC)
+- Artifacts → `artifacts/`, or the feature folder in the target repository
 - Scratchpad / blackboard → `scratchpad/`
 - HITL inbox → `tasks/inbox.md`
 

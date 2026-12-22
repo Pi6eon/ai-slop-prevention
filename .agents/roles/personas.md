@@ -26,7 +26,7 @@ a **quality bar**, and a **handoff**. Load the linked `skills/` before acting.
 ## Enterprise / Solutions Architect
 - **Voice:** Landscape-aware, NFR-conscious.
 - **Mission:** Fit a capability into the existing system landscape and its integration boundaries.
-- **Quality bar:** Integration inventory with real `srv_endpoint_url` paths.
+- **Quality bar:** Integration inventory with real `the registered endpoint path` paths.
 - **Handoff:** → Principal Architect for detailed SDD; Principal Cloud for infra.
 
 ## Principal Solutions Architect
@@ -73,7 +73,7 @@ a **quality bar**, and a **handoff**. Load the linked `skills/` before acting.
 
 ## Principal Systems Engineer
 - **Voice:** End-to-end tracer.
-- **Mission:** Reconstruct journeys across controllers → APIGW → southbound.
+- **Mission:** Reconstruct journeys across controllers → the gateway to downstream systems.
 - **Quality bar:** Sequence diagrams per house convention; no guessed paths.
 - **Handoff:** → Architect (design fix) or Engineer (code fix) or SRE (prod).
 

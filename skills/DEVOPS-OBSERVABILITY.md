@@ -1,6 +1,6 @@
 # Skills — Observability & Debugging Playbook
 
-> **Purpose:** Reusable skill for seeing what a `trueapp-commonbe-*` service is
+> **Purpose:** Reusable skill for seeing what a the services service is
 > doing in an environment and diagnosing issues — structured logs (Logback →
 > Kafka/Fluentd), metrics (Micrometer → Prometheus → Grafana), Spring Boot
 > actuator, and `kubectl`/Lens. Turns the scattered debug commands in the
@@ -10,7 +10,7 @@
 > - `DEVOPS-DEPLOYMENT.md` — uses this to verify a rollout and watch it after.
 > - `BACKEND-CODE-REVIEW.md` — checks that changes are properly instrumented.
 > - `load-testing/DEVOPS-LOADTEST.md` — correlates JMeter results with Grafana CPU/memory.
-> - Conventions: `steering/log-standard-maintenance.md`, `steering/framework-core-usage.md` (LoggingService), `steering/tech.md` (monitoring stack).
+> - Conventions: the target repository's conventions.
 
 ## When to Use
 
@@ -21,7 +21,7 @@
 
 | Signal | Emitted by | Where to look |
 |--------|-----------|---------------|
-| **Logs** | Logback → Kafka + Fluentd; framework-core `@TransactionLog` (`stash`) / `@EndpointLog` (`stash-endpoint`) | log pipeline / `kubectl logs`; standard: `trueapp-documents-all/trueapp-logfiles/EN/log-standard.md` |
+| **Logs** | The service's log pipeline and `kubectl logs`. Follow the target repository's log standard. |
 | **Metrics** | Micrometer → Prometheus | Grafana dashboards (per `*-sit-deploy` / env deployment) |
 | **Health/info** | Spring Boot actuator | `…/<svc>/actuator/health`, `/metrics`, `/prometheus` |
 
@@ -34,14 +34,14 @@
 
 ### 2. Is it up?
 ```bash
-kubectl get pods -n trueapp | grep <svc>            # Ready? restarts? crash-loop?
-kubectl rollout status deployment/trueapp-commonbe-<svc> -n trueapp
-curl https://trueapp-commonapi-<env>.true.th/<svc>/actuator/health
+kubectl get pods -n the product | grep <svc>            # Ready? restarts? crash-loop?
+kubectl rollout status deployment/the service -n the product
+curl <service-base-url>/actuator/health
 ```
 
 ### 3. Read the logs (transaction → endpoint)
 ```bash
-kubectl logs -f deployment/trueapp-commonbe-<svc> -n trueapp | grep -i "<Transaction|x-tx-id|ERROR>"
+kubectl logs -f deployment/the service -n the product | grep -i "<Transaction|x-tx-id|ERROR>"
 ```
 - `@TransactionLog` line shows funcName, timing, and `srvStatus=false` if **any**
   endpoint call in the transaction failed — start there, then find the matching
@@ -49,18 +49,18 @@ kubectl logs -f deployment/trueapp-commonbe-<svc> -n trueapp | grep -i "<Transac
 - Don't expect content search to see git-ignored source; read the class directly to map a log line to code.
 
 ### 4. Metrics / resource (Grafana)
-- Open the service's deployment dashboard (e.g. `trueapp-commonbe-<svc>-sit-deploy`),
+- Open the service's deployment dashboard (e.g. `the service-sit-deploy`),
   set `pod_name=All`, match the time window. Check CPU%/mem% (spikes, sustained
   exhaustion, GC), `http.server.requests` rate/latency/error, and HTTP client pool saturation.
 ```bash
-curl https://trueapp-commonapi-<env>.true.th/<svc>/actuator/metrics/http.server.requests
+curl <service-base-url>/actuator/metrics/http.server.requests
 ```
 
 ### 5. Check the dependencies the symptom points to
-- **Outbound HTTP:** the `@EndpointLog` timing + the `common_service_endpoint` row (URL/timeouts). A slow/failing upstream shows as endpoint timeouts and `srvStatus=false`.
+- **Outbound HTTP:** the `@EndpointLog` timing + the `the endpoint registry` row (URL/timeouts). A slow/failing upstream shows as endpoint timeouts and `srvStatus=false`.
 - **Redis:** connectivity + key presence (`redis-cli --tls -h $REDIS_ENDPOINT -p $REDIS_PORT ping`, then `GET/ZRANGE` the key); confirm cache-aside is backfilling.
 - **DB:** connectivity + the row in question; watch Hikari pool / `pg_stat_activity` for saturation.
-- **Config/secrets:** `kubectl exec … -- env | grep -E 'PG_|REDIS_|APIGW_'` to confirm the env vars landed.
+- **Config/secrets:** `kubectl exec … -- env` and look for the database, cache, and gateway variables the deploy docs name to confirm the env vars landed.
 
 ### 6. Correlate & conclude
 - Line up the log window, the Grafana window, and any deploy/config change time.
@@ -71,7 +71,7 @@ curl https://trueapp-commonapi-<env>.true.th/<svc>/actuator/metrics/http.server.
 
 - Transaction methods annotated `@TransactionLog(name="funcName.METHOD")`; outbound calls `@EndpointLog(name="SrvType.Name")`; DB/cache calls use the `@EndpointLog(type=…)` variants.
 - No `System.out`/`printStackTrace`; no per-item log spam in loops; no secrets/PII in log fields (see `SECURITY-REVIEW.md`).
-- **If log fields/format changed**, update the log standard doc — required by `steering/log-standard-maintenance.md`.
+- **If log fields/format changed**, update the log standard doc — required by the target repository's conventions.
 
 ## Guardrails & lessons
 
@@ -93,9 +93,9 @@ curl https://trueapp-commonapi-<env>.true.th/<svc>/actuator/metrics/http.server.
 
 | Task | Command |
 |------|---------|
-| Pods | `kubectl get pods -n trueapp | grep <svc>` |
-| Logs | `kubectl logs -f deployment/trueapp-commonbe-<svc> -n trueapp` |
+| Pods | `kubectl get pods -n the product | grep <svc>` |
+| Logs | `kubectl logs -f deployment/the service -n the product` |
 | Health | `curl …/<svc>/actuator/health` |
 | Metrics | `curl …/<svc>/actuator/metrics/http.server.requests` |
-| Env vars | `kubectl exec deployment/trueapp-commonbe-<svc> -n trueapp -- env` |
-| Log standard | `trueapp-documents-all/trueapp-logfiles/EN/log-standard.md` |
+| Env vars | The variables the deploy docs name, read from the running workload. Do not print secrets into the notes. |
+| Log standard | The target repository's log standard |

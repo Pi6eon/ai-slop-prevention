@@ -2,7 +2,7 @@
 
 ### **⚙️ API Overview**
 
-#### **GET/POST/PUT/PATCH/DELETE** $host/path/v1/api/…./{$language}/{$digitalId}
+#### **GET/POST/PUT/PATCH/DELETE** $host/path/v1/api/…./{$language}/{$accountId}
 
 API Description. This API provides for……API Description. This API provides for……
 
@@ -141,7 +141,7 @@ API Description. This API provides for……API Description. This API provides f
 
 ### **🚨Error Responses**
 
-***Reference : ***[*Guideline\_Standard\_CommonBE.xlsx*](https://truecorp.sharepoint.com/:x:/r/sites/SD-InternetMobileSolutionDTAC/Shared%20Documents/New%20B2C%20App/Features/00_Common%20BE/Guideline_Standard_CommonBE.xlsx?d=wabbfce5efa394c84a3e0652be9d2a091&csf=1&web=1&e=yKlOUA)*(Sheet API Response Code)*
+Use the error-code standard in `ARCHITECT-ERROR-CODE-STANDARD.md`. Do not copy codes from another system. If the registry is not in the workspace, mark the code `open`.
 
 | **Type** | **Error code** | **HTTP** | **Error message** | **Trigger / handling** |
 | --- | --- | --- | --- | --- |
@@ -172,7 +172,7 @@ Step 1  :
 
 ---
 
-### **🧩🔌 Downstream API / APIGW**
+### Downstream API
 
 | Downstream | API | Issues |
 | --- | --- | --- |
@@ -217,7 +217,7 @@ Step 1  :
 
 ### **🗄️Database / State Reference**
 
-TB : {Table Name} - *Retrieves data* - [TB : table\_name Template](https://trueomx.atlassian.net/wiki/spaces/NS/pages/3359211558/TB+table_name+Template#API-Name_1)
+TB : {Table Name} - *Retrieves data* - [TB : table\_name Template](the target system)
 
 | Store / table | Operation | Fields used |
 | --- | --- | --- |

@@ -25,7 +25,7 @@ Switch to a long business case only when the change is a new product, a spend de
 | Per-API contract inside that set | [`../ARCHITECT-API-SPEC-TEMPLATE.md`](../ARCHITECT-API-SPEC-TEMPLATE.md) |
 | Shipped code versus the design | [`../ARCHITECT-DESIGN-ALIGNMENT.md`](../ARCHITECT-DESIGN-ALIGNMENT.md) |
 
-Depth bar for a full design analysis and for story cards: `../ARCHITECT-DESIGN-ANALYSIS-EXAMPLE.md` and `../ARCHITECT-STORY-CARDS-EXAMPLE.md`. Copy the depth, not the TrueApp example content.
+Depth bar for a full design analysis and for story cards: `../ARCHITECT-DESIGN-ANALYSIS-EXAMPLE.md` and `../ARCHITECT-STORY-CARDS-EXAMPLE.md`. Copy the depth, not the product example content.
 
 ## Small-feature shape
 

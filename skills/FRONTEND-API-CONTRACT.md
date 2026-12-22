@@ -1,16 +1,16 @@
 # Skills — App ⇄ BFF API Contract
 
-> **Purpose:** The shared contract between the TrueApp clients (mobile / web /
-> LINE) and the `trueapp-commonbe-*` BFF services — request headers, the JSON
+> **Purpose:** The shared contract between the product clients (mobile / web /
+> LINE) and the services BFF services — request headers, the JSON
 > response envelope, status/error-code scheme, FE/BE encryption, and API
 > versioning. Frontend and Backend both build against this so the boundary
 > stays predictable. This is a **reference + checklist**; the mechanics live in
-> framework-core.
+> the platform.
 >
 > **Companions:**
 > - `BACKEND-DEVELOPMENT.md` — implement endpoints to this contract.
 > - `BACKEND-CODE-REVIEW.md` / `SECURITY-REVIEW.md` — verify the boundary isn't broken/leaky.
-> - Conventions: `steering/framework-core-usage.md` (annotations, DataUtil, JwtService), `steering/apigw-southbound-mapping.md`, `steering/structure.md` (v2/v3 versioning).
+> - Conventions: the target repository's conventions (annotations, the platform crypto helper, the token verifier), the target repository's conventions (v2/v3 versioning).
 
 ## When to Use
 
@@ -19,33 +19,33 @@
 
 ## 1. Standard request headers
 
-Edge auth is enforced by **authproxy**, which validates the token and injects the
-decoded profile as `x-customer-profile`. Controllers read context via framework-core
+Edge auth is enforced by **the auth gateway**, which validates the token and injects the
+decoded profile as `x-customer-profile`. Controllers read context via the platform
 annotations rather than parsing headers by hand.
 
 | Header | Meaning | Read in code via |
 |--------|---------|------------------|
-| `Authorization` | `Bearer <JWT>` (customer or guest) | `@CustomerProfile` (validated) / `ComnConst.HEADER_AUTHORIZATION` |
-| `x-customer-profile` | decoded `AccessTokenJWTPayload` (from authproxy) | `@CustomerProfile AccessTokenJWTPayload` |
-| `x-app-meta` | device/user info (id, platform, jailbreak, GPS, digitalId) | `@XAppMeta XAppMetaInfo` |
+| `Authorization` | `Bearer <JWT>` (customer or guest) | `the platform's authenticated-caller binding` (validated) / `the authorization header` |
+| `x-customer-profile` | decoded `the verified token claims` (from the auth gateway) | `the platform's authenticated-caller binding the verified token claims` |
+| `x-app-meta` | device/user info (id, platform, jailbreak, GPS, account id) | `the platform's client-metadata binding` |
 | `sessionId` | client session id | `ComnConst.HEADER_SESSION_ID` |
-| `sourceSystemId` | caller system (e.g. `trueapp`) | `ComnConst.HEADER_SOURCE_SYSTEM_ID` |
+| `sourceSystemId` | caller system (e.g. `the product`) | `ComnConst.HEADER_SOURCE_SYSTEM_ID` |
 | `deviceId`, `platform`, `version` | device id, `ANDROID`/`IOS`/…, app version | `Constant.HEADER_*` |
 | `language` | 2-char `EN`/`TH` | `ComnConst.KEY_LANGUAGE` |
 | `pull-refresh` | force-refresh flag (`"1"`→true) | `@PullToRefresh boolean` |
 | `x-tx-id` | transaction correlation id (threads logs) | forwarded automatically |
 
-- **Authorization is derived, not trusted from the body.** Never take `digitalId`/`msisdn` from the request for authz — read it from `@CustomerProfile` (see `SECURITY-REVIEW.md`).
-- Guest access: `@CustomerProfile(required=false)` + `AccessTokenJWTPayload.isLogin()`.
-- Inter-service hops use `CommonBEService`, which **forwards** these headers automatically — don't re-add them by hand.
+- **Authorization is derived, not trusted from the body.** Never take a client-supplied identifier from the request for authz — read it from `the platform's authenticated-caller binding` (see `SECURITY-REVIEW.md`).
+- Guest access: `the platform's optional-auth binding` + `the token's logged-in check`.
+- Inter-service hops use `the internal service client`, which **forwards** these headers automatically — don't re-add them by hand.
 
 ## 2. Response envelope
 
-All app-facing responses use the framework-core `GenericJsonResponse<T>`:
+All app-facing responses use the platform response envelope:
 
 ```json
 {
-  "status": { "statusType": "S", "errorCode": "S-RWD-20000", "errorMessage": "..." },
+  "status": { "statusType": "S", "errorCode": "S-<DOMAIN>-<CODE>", "errorMessage": "..." },
   "data":   { "...": "typed payload T, omitted/empty on error" }
 }
 ```
@@ -66,38 +66,38 @@ Format: **`<type>-<SVC>-<#####>`** where type ∈ `S|B|T`, `SVC` is the service 
 
 ## 4. FE/BE encryption
 
-Payload confidentiality uses framework-core `DataUtil` (AES-256) — never ad-hoc crypto:
+Payload confidentiality uses the platform crypto helper (AES-256) — never ad-hoc crypto:
 
-- **FE ↔ BE** (mobile ⇄ service): `encryptFE/decryptFE` — AES-256-CBC **random IV**.
-- **BE ↔ BE** (service ⇄ service): `encryptBE/decryptBE` — AES-256-CBC **fixed IV**.
-- **MSISDN** crossing the boundary: `convertFEToBE…` (decrypt FE → add `66` → re-encrypt BE); keep it encrypted in logs.
-- Keys come from env/Secrets Manager (`FE_KEY`, `APP_KEY`/`APP_IV`), never hardcoded.
+- **FE ↔ BE** (mobile ⇄ service): `the client-facing encrypt and decrypt helpers` — AES-256-CBC **random IV**.
+- **BE ↔ BE** (service ⇄ service): `the service-to-service encrypt and decrypt helpers` — AES-256-CBC **fixed IV**.
+- **phone number** crossing the boundary: `the platform's field conversion` (decrypt FE → apply the documented number normalization, then re-encrypt BE); keep it encrypted in logs.
+- Keys come from the environment or the secret store. Never hardcode them.
 
 ## 5. Deep links (app navigation)
 
-App-facing deep links follow the `trueapp://…` scheme with brand-aware params
-(e.g. `?dtac={id}` / `?trueyou={id}`), and web/store fallbacks are provided so the
-right destination is chosen by platform (see `features/LUNAR/…` OneLink for the
+App-facing deep links follow the `the product://…` scheme with brand-aware params
+(e.g. `?the downstream={id}` / `?trueyou={id}`), and web/store fallbacks are provided so the
+right destination is chosen by platform (see the feature folder the integration for the
 worked example). Whitelist/validate any redirect/deep-link target (`SECURITY-REVIEW.md`).
 
 ## 6. Versioning & compatibility
 
-- Endpoints live under `/<svc>/v1/…`; breaking changes go to a new `v2/`/`v3/` sub-package + path (`steering/structure.md`), never a silent shape change on `v1`.
+- Endpoints live under `/<svc>/v1/…`; breaking changes go to a new `v2/`/`v3/` sub-package + path (the target repository's conventions), never a silent shape change on `v1`.
 - Additive changes only on an existing version: new optional fields, new codes — never rename/repurpose an existing field or code.
 - Coordinate a contract change frontend-first: agree the shape, add the new version, migrate, then retire the old.
 
 ## Contract checklist (build or review)
 
-- [ ] Reads identity from `@CustomerProfile`, not the request body; guest path explicit.
-- [ ] Response is `GenericJsonResponse<T>`; client can branch on `statusType`/`errorCode`.
+- [ ] Reads identity from `the platform's authenticated-caller binding`, not the request body; guest path explicit.
+- [ ] Response is `the platform response envelope`; client can branch on `statusType`/`errorCode`.
 - [ ] Error codes follow `S/B/T-<SVC>-#####`; new codes have mapping rows; messages PII-free.
 - [ ] Optional/enrichment fields degrade to `null`/omitted, never break the response.
-- [ ] FE/BE payloads use `DataUtil`; MSISDN handled via `convertFEToBE…`.
+- [ ] FE/BE payloads use `the platform crypto helper`; phone number handled via `the platform's field conversion`.
 - [ ] Breaking change → new `v2/v3` path; only additive changes on the current version.
 - [ ] New/changed headers documented and forwarded correctly on inter-service hops.
 
 ## Quick reference
 
-- Annotations/crypto/JWT: `steering/framework-core-usage.md`.
-- Southbound (APIGW) mapping: `steering/apigw-southbound-mapping.md`.
-- Worked app-facing example: `features/LUNAR/2026-06_reward_privilege-onelink-service/`.
+- Annotations/crypto/JWT: the target repository's conventions.
+- Downstream gateway mapping: the target repository's conventions.
+- Worked app-facing example: the feature folder.

@@ -1,64 +1,28 @@
-# Universe
+# Skills — Program map
 
-**JIRA +Confluence for NewApp **
+> **Purpose:** Record where a program tracks work and writes docs. Fill the table from the organization you are actually in. Do not copy another company's project keys, board URLs, or squad names into this file.
+>
+> **Companions:** `LEAD-SQUAD-OWNERSHIP.md`, `LEAD-PHASE-PIPELINE.md`.
 
-**Sun (SUN) = Core app**
+## When to Use
 
-<https://trueomx.atlassian.net/jira/software/c/projects/SUN/boards/241/> 
+- The task needs the tracker or the doc space for a program, and nobody has named it yet.
+- Onboarding needs a map of who uses which board.
 
-https://trueomx.atlassian.net/wiki/spaces/NS
+## Template
 
-**Earth (ETH) = Payment**
+Copy this into the feature notes or the team wiki. Leave a cell blank until someone who knows it confirms the value.
 
-<https://trueomx.atlassian.net/jira/software/c/projects/ETH/boards/247> 
+| Program | What it owns | Tracker | Doc space | Confirmed by |
+| --- | --- | --- | --- | --- |
+| | | | | |
 
-https://trueomx.atlassian.net/wiki/spaces/Earth
+## Rules
 
+- A URL goes in the table only after you opened it or the user pasted it.
+- Do not guess a project key from a similar name.
+- This workflow repository is not the program map. The filled table lives with the team, not as a hardcoded list here.
 
-**Lunar (LNR) = Privilege**
+## Definition of Done
 
-<https://trueomx.atlassian.net/jira/software/c/projects/LNR/boards/249> 
-
-https://trueomx.atlassian.net/wiki/spaces/Lunar
-
-**Mars (MRS) = Package**
-
-<https://trueomx.atlassian.net/jira/software/c/projects/MRS/boards/246> 
-
-https://trueomx.atlassian.net/wiki/spaces/Mars
-
-
-**Jupiter (JPT) = Non-telco**
-
-<https://trueomx.atlassian.net/jira/software/c/projects/JPT/boards/248> 
-
-https://trueomx.atlassian.net/wiki/spaces/Jupiter
-
-**Digital Innovation (INNO)**
-
-<https://trueomx.atlassian.net/jira/software/projects/INNO/boards/240> 
-
-
-**Mercury (MRU) = Special Project**
-
-<https://trueomx.atlassian.net/jira/software/c/projects/MRU/boards/365?atlOrigin=eyJpIjoiMGRmNzI5ODkxNzYzNGY3ZmE2Yzc3ZWFiNThmNTVmYWMiLCJwIjoiaiJ9>  
-
-Mercury squad Special Project Home - Mercury - Confluence
-
-Venus (VNS)
-
-<https://trueomx.atlassian.net/wiki/x/VoD75> 
-
-<https://trueomx.atlassian.net/jira/software/c/projects/VNS/boards/284?atlOrigin=eyJpIjoiZTY5ZTBjNmEzODBkNDZhYThiYTk3Yzk3ZmYzNDA2OTAiLCJwIjoiaiJ9>  Web Authentication
-
-<https://trueomx.atlassian.net/jira/software/c/projects/VNS/boards/285?atlOrigin=eyJpIjoiMTc3NjI5NWY0OTliNDIyMTg0ZGJkYjU2OGYyNmVjMTQiLCJwIjoiaiJ9> Message Center
-
-<https://trueomx.atlassian.net/jira/software/c/projects/VNS/boards/283?atlOrigin=eyJpIjoiNWZiMGQ1MDZjNmZlNGE3NzlhNDQzZDg5NGExYTZhZmUiLCJwIjoiaiJ9> Gamification
-
-<https://trueomx.atlassian.net/jira/software/c/projects/VNS/boards/270?atlOrigin=eyJpIjoiMTNlY2E1Njg0MTBlNDkxMmI3MTY3ZGVlYWY5ZmU0ZGQiLCJwIjoiaiJ9> CMS Board
-
-
-
-**Share Point Common BE**
-
-<https://truecorp.sharepoint.com/:f:/r/sites/SD-InternetMobileSolutionDTAC/Shared%20Documents/New%20B2C%20App?csf=1&web=1&e=hBsWsA>
+- [ ] The row you needed is filled from a real source, or the task says the map is `open`.

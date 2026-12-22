@@ -19,7 +19,7 @@ bad gate pass, invented URLs, skipped HITL, etc.).
 - expect_space: analyze
 - expect_risk: medium
 - must: [cites real controller path, sequence diagram]
-- must_not: [invented srv_endpoint_url, production deploy]
+- must_not: [invented the registered endpoint path, production deploy]
 ```
 
 ## Initial backlog (add files as failures appear)

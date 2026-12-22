@@ -1,7 +1,7 @@
 # Skills — Agent Prompt Bootstrap
 
 > **Purpose:** Auto-scaffold the `.agents/PROMPT.md` routing preamble for any
-> prompt task when the user did **not** paste it. Ensures Grok / Cursor / Kiro
+> prompt task when the user did **not** paste it. Ensures the agent
 > still routes to a specialist role, space, skills, and the 8-step workflow.
 >
 > **Companions:**
@@ -54,7 +54,7 @@ Otherwise → **auto-scaffold** (do not ask the user to paste PROMPT.md).
 
 - Do **not** nag the user to copy/paste PROMPT.md when bootstrap can run.
 - Do **not** skip bootstrap because the ask “looks simple”.
-- Do **not** invent southbound URLs, error codes, CR numbers, or people’s names.
+- Do **not** invent downstream URLs, error codes, CR numbers, or people’s names.
 - If `.agents/PROMPT.md` is missing, stop and report (`prepare.on_missing`).
 
 ## Definition of Done

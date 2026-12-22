@@ -24,7 +24,7 @@ workers over a blended mega-persona.
 | UX, IA, wireframe, journey map, API contract design, SDD, spec.md | `design` |
 | reverse-engineer, sequence, state machine, RCA of design, perf root cause, data model | `analyze` |
 | roadmap, RACI, estimate, phase gate, squad ownership, program plan, stepper | `plan` |
-| implement, code, fix bug, PR change, framework-core, BFF, unit test while coding | `develop` |
+| implement, code, fix bug, PR change, the platform, BFF, unit test while coding | `develop` |
 | test plan, coverage, bug review, security review, quality gate, SDET | `test` |
 | deploy, MOP, HOTO, CAB, release, observability, loadtest, runbook, docs ship | `deliver` |
 

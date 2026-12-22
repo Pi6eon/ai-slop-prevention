@@ -4,7 +4,7 @@ Three playbooks. Use them in this order: plan the test, script the samplers, the
 
 | Suite | File | Use when |
 | --- | --- | --- |
-| Load-test plan | [`DEVOPS-LOADTEST.md`](DEVOPS-LOADTEST.md) | A service needs a repeatable load or stress run: target, concurrency, SLA, auth, downstream policy, evidence. The worked environment is TrueApp SIT (EC2 + JMeter). Substitute the target environment. Do not copy its hostnames into another system. |
+| Load-test plan | [`DEVOPS-LOADTEST.md`](DEVOPS-LOADTEST.md) | A service needs a repeatable load or stress run: target, concurrency, SLA, auth, downstream policy, evidence. The worked environment is the product SIT (EC2 + JMeter). Substitute the target environment. Do not copy its hostnames into another system. |
 | JMeter 5.6.3 functions | [`BACKEND-JMETER.md`](BACKEND-JMETER.md) | Turning an API spec into JMeter functions and assertions (Groovy, not `__javaScript`). |
 | File-upload samplers | [`BACKEND-JMETER-FILES-UPLOAD.md`](BACKEND-JMETER-FILES-UPLOAD.md) | The server checks size, MIME type, magic bytes, or a content hash, and the plan must mock that upload. |
 

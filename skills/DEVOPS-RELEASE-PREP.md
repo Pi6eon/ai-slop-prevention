@@ -14,8 +14,8 @@
 > - `SECURITY-REVIEW.md` — must be PASS for sensitive changes before PREPROD/PROD.
 > - `DEVOPS-DEPLOYMENT.md` — the environment ladder + real rollout/rollback this prepares.
 > - `SUPPORT-SERVICE-CATALOGUE.md` — feeds the 5B Cross-Functional (x-func) sheet.
-> - Canonical engine + formats: `.kiro/skills/aidlc-deploy` (CR types, MOP/HOTO templates, MA calendar, Confluence, x-func).
-> - Conventions: `steering/aidlc-decisions-approval.md` (CAB), `steering/structure.md` (trueapp-config), `steering/tech.md` (CI/build).
+> - Canonical engine + formats: `the release checklist in this skill` (CR types, MOP/HOTO templates, MA calendar, the team wiki, x-func).
+> - Conventions: the target repository's conventions (CI/build).
 
 ## When to Use
 
@@ -33,16 +33,16 @@
 - `phase4/code-review-report.md` (verdict + 🔴 Critical count) — the gate.
 - `phase3/PHASE3-VERIFIED-OUTPUT.md` §5 — the deploy-time prerequisites (registry rows,
   config/secret keys, DB migrations/seeds) that become MOP Pre-Activities.
-- Repos (main branch) + `trueapp-config` for the target envs; design docs for HOTO.
+- Repos (main branch) + the service for the target envs; design docs for HOTO.
 - SA-supplied CR facts: CR no./title, deploy date/time, image tags, JIRA tickets
   (the release bundle), config changes, squad.
 
 ## Deploy target detection (first, always)
 
-| Target | Service patterns | 5A Pre-Prod? |
-|--------|------------------|:---:|
-| **Cloud (AWS/EKS)** | `trueapp-commonbe-*`, `trueapp-line-*`, `trueapp-cms-*`, `trueapp-web-*`, `trueapp-lite-*` | ✅ required |
-| **On-Premise** | `ESVAPI/*`, `MOPAPI/*`, `ddchpackage/*` | ❌ skip → 5B directly |
+| Target | How you know | Pre-production phase |
+| --- | --- | --- |
+| Services this change deploys through the pipeline | Named in the target repository's deploy docs | Required |
+| Systems that ship by another path | Named in those same docs | Only if those docs say to skip |
 
 Mixed CR → 5A required for the cloud services, N/A for the on-prem ones. Record the
 decision in `phase5/deploy-scope.md`.
@@ -61,7 +61,7 @@ For each JIRA ticket that maps to a feature with aidlc docs, open
 ### 1. Phase 5 shared scope → `phase5/deploy-scope.md`
 One file both sub-phases read. Capture: deploy target (from detection), the
 **release bundle** (JIRA tickets → feature-with-docs / bug-fix), services + image
-tags, config changes (`trueapp-config`), squad → module, and the **quality-gate
+tags, config changes (the service), squad → module, and the **quality-gate
 summary** (per item: ✅ passed / ⚠️ acknowledged / N/A).
 
 ### 2. Phase 5A — Pre-Production (cloud only) → `phase5A/`
@@ -71,7 +71,7 @@ feature-scoped copies here:
 - `checklist.md` — pre-prod readiness (Standard / Normal Minor; window + pre-approved ref).
 - `mop.md` — Pre-Activities (from `phase3/PHASE3-VERIFIED-OUTPUT.md` §5) → Implementation → Go/No-Go → Rollback.
 - `ITSM_CR{no}.txt` — copy-paste fields for ITSM registration.
-- `DeploymentSummary_CR{no}.csv` — SharePoint tracking row.
+- `DeploymentSummary_CR{no}.csv` — the release tracker tracking row.
 Then SA self-deploys + runs sanity/regression (`DEVOPS-DEPLOYMENT.md`). **5A→5B gate:
 regression validated on pre-prod.** On-prem features skip this whole step.
 
@@ -83,14 +83,14 @@ Run the canonical `aidlc-deploy` **Production flow**. Land here:
 - `x-func.md` — Cross-Functional Support (per error scenario; see `SUPPORT-SERVICE-CATALOGUE.md`).
 
 ### 4. Publish + sessions (SA, with Kiro assist)
-- Publish `hoto.md` to the **squad's** Confluence HOTO folder (title `{deploy-date} {CR} {title}`).
+- Publish `hoto.md` to the **squad's** the team wiki HOTO folder (title `{deploy-date} {CR} {title}`).
 - Prepare HOTO session (handover to AM), Internal CAB (readiness evidence: gate + manifest), CAB session (MOP + HOTO).
 
 ## Feature-scoped ⟷ CR-scoped
 
 These `phase5A/`/`phase5B/` folders are the **feature's** readiness working set.
 The canonical `aidlc-deploy` also writes the **CR-scoped** release bundle to
-`.kiro/trueapp-documents-deployment/trueapp-documents-{preprod|prod}/{date}_{CR}_[TrueApp][{module}]_{title}/`.
+the release folder (date, change id, title).
 Keep them consistent: a CR often bundles several features + bug fixes, so the CR
 folder is the union; each feature folder is one contributor. Cross-link both ways.
 
@@ -99,13 +99,13 @@ folder is the union; each feature folder is one contributor. Cross-link both way
 - **The gate is real.** Re-read `phase4/code-review-report.md` at *both* 5A and 5B —
   don't assume the earlier pass still holds. Acknowledgement is an SA decision, in writing.
 - **Prerequisites first.** The top cause of "green in UAT, 500 in PROD" is a missing
-  `common_service_endpoint` row / config key / seed row. Pull them from
+  `the endpoint registry` row / config key / seed row. Pull them from
   `phase3/PHASE3-VERIFIED-OUTPUT.md` §5 into the MOP **Pre-Activities** every time.
 - **Every deploy step has a rollback step.** Backward-compatible migrations so a code
   rollback doesn't strand the schema; feature-flag off is the fastest mitigation.
 - **Right variant.** Cloud = regression-on-preprod required; on-prem = N/A and no 5A.
 - **Don't reinvent formats.** CR types, windows, MA calendar, MOP/HOTO layouts, and
-  Confluence routing all live in `.kiro/skills/aidlc-deploy` — call it, don't restate it.
+  the team wiki routing all live in `the release checklist in this skill` — call it, don't restate it.
 - **No secrets in artifacts.** Reference secret *keys*, never values; pull from Secrets Manager at deploy.
 
 ## Definition of Done
@@ -114,18 +114,18 @@ folder is the union; each feature folder is one contributor. Cross-link both way
 - [ ] Quality gate re-checked against `phase4/code-review-report.md`; criticals resolved or acknowledged.
 - [ ] Cloud: `phase5A/{checklist,mop,ITSM,CSV}` generated; regression validated before 5B. On-prem: 5A marked N/A.
 - [ ] `phase5B/{checklist,hoto,mop,x-func}` generated; MOP Pre-Activities include every prerequisite.
-- [ ] HOTO ready to publish to the squad Confluence space; CAB evidence assembled.
+- [ ] HOTO ready to publish to the squad the team wiki space; CAB evidence assembled.
 - [ ] Feature-scoped folders reconciled with the CR-scoped deployment package.
 
 ## Quick reference
 
 | Task | Where |
 |------|-------|
-| CR types / windows / MA calendar / templates | `.kiro/skills/aidlc-deploy` |
+| CR types / windows / MA calendar / templates | `the release checklist in this skill` |
 | Gate source | `phase4/code-review-report.md` (`BACKEND-CODE-REVIEW.md`) |
 | Prerequisites source | `phase3/PHASE3-VERIFIED-OUTPUT.md` §5 |
 | Actual rollout / rollback | `DEVOPS-DEPLOYMENT.md` |
 | x-func rows | `SUPPORT-SERVICE-CATALOGUE.md` |
 | Outputs | `phase5/deploy-scope.md`, `phase5A/*`, `phase5B/*` |
-| CR-scoped package | `trueapp-documents-deployment/trueapp-documents-{preprod\|prod}/…` |
+| Release package | The folder the release process names, by date and change id |
 | Pipeline & gates | `LEAD-PHASE-PIPELINE.md` |

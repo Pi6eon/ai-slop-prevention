@@ -2,7 +2,7 @@
 
 > **Purpose:** Reusable skill that drives Kiro to reconstruct and document an
 > **end-to-end workflow** (a user journey / business flow) across the
-> `trueapp-commonbe-*` services — the controller→transaction→endpoint trace, the
+> services — the controller→transaction→endpoint trace, the
 > integration boundaries it crosses, the data/cache touchpoints, and the failure
 > paths — and to render it as a sequence diagram that follows the house
 > convention.
@@ -11,7 +11,7 @@
 > - `ARCHITECT-STATE-MACHINE-ANALYSIS.md` — when the flow is driven by an entity's status.
 > - `ARCHITECT-SYSTEM-OVERVIEW.md` — the system map the flow runs on.
 > - `DEVOPS-INCIDENT-INVESTIGATION.md` — when the goal is diagnosing a broken flow.
-> - Source of truth: `steering/sequence-diagram-convention.md`, `steering/apigw-southbound-mapping.md`, `steering/reverse-engineer-repo.md`.
+> - Source of truth: the target repository's conventions, the target repository's conventions.
 
 ## When to Use
 
@@ -21,29 +21,29 @@
 ## Inputs
 
 - The entry point (endpoint or trigger) and the service(s) involved; `/docs`,
-  `/steering`, and the real code (the source of truth for signatures).
+  the target repository's conventions, and the real code (the source of truth for signatures).
 
 ## Sample prompt
 
 ```text
-Act as Backend Staff Engineer from Silicon Valley. Trace and document the
+Trace and document the
 end-to-end workflow for <journey> starting at <service>.<endpoint>.
 
 Follow the real code (controller -> transaction -> endpoint/service/jpa/redis),
-expand every inter-service call inline, and reach APIGW -> southbound systems.
+expand every inter-service call inline, and reach the gateway and downstream systems.
 Produce: (1) a step list, (2) integration inventory, (3) a Mermaid sequence
-diagram per steering/sequence-diagram-convention.md, (4) failure/degradation
-paths. Use the real srv_endpoint_url paths on arrows; do not guess.
+diagram per the target repository's conventions, (4) failure/degradation
+paths. Use the registered endpoint path on arrows; do not guess.
 ```
 
 ## The Analysis Contract
 
 ### 1. Establish the entry point & scope
-- Which endpoint/trigger starts it; which client; auth mode (`@CustomerProfile` / guest).
+- Which endpoint/trigger starts it; which client; auth mode (`the platform's authenticated-caller binding` / guest).
 - Define the boundary: one journey, start → terminal outcome(s).
 
 ### 2. Trace the layers (real code = truth)
-- `controller` (headers, `TransactionValueUtil.initTransactionValue`, `@CustomerProfile`) →
+- `controller` (headers, `the platform's request-context initializer`, `the platform's authenticated-caller binding`) →
   `transaction` (orchestration, order of calls, branching) →
   `endpoint`/`service`/`jpa`/`redis` (the actual integration calls).
 - Record decision points, loops, and async/fire-and-forget steps.
@@ -51,19 +51,19 @@ paths. Use the real srv_endpoint_url paths on arrows; do not guess.
 ### 3. Build the integration inventory
 For each outbound boundary, capture:
 
-| Boundary | Wrapper | `srvName` / target | Path (from `srv_endpoint_url`) | Sync? | Notes |
+| Boundary | Wrapper | `srvName` / target | Path (from `the registered endpoint path`) | Sync? | Notes |
 |----------|---------|--------------------|-------------------------------|-------|-------|
-| APIGW / SB | `APIGWService` | e.g. `GetProfile` | `profile/api/v1/...` | yes | SB per `apigw-southbound-mapping.md` |
-| Inter-CommonBE | `CommonBEService` | `commonbe-profile` | `profile/...` | yes | **expand its internals inline** |
-| 3rd party | `ExternalService` | AppsFlyer/FCM | full path | yes | |
+| Gateway / downstream | `the gateway client` | target operation | path from the endpoint registry | yes | cite the gateway map |
+| Another service | `the internal service client` | the downstream service | path from the endpoint registry | yes | **expand its internals inline** |
+| 3rd party | `ExternalService` | a third-party service | full path | yes | |
 | DB | JPA | table | QUERY/INSERT/UPDATE/DELETE | yes | which datasource |
-| Cache | `RedisService` | key pattern | GET/SET/DEL | often async | TTL |
+| Cache | `the cache client` | key pattern | GET/SET/DEL | often async | TTL |
 
 ### 4. Render the sequence diagram (house convention)
-Follow `steering/sequence-diagram-convention.md` exactly:
-- Participant order: `Client → box CommonBE (AWS){services + RDS + Redis + Mongo} → APIGW → SB systems`.
-- **1 participant per system**; APIGW is one participant regardless of endpoint count.
-- **Expand downstream CommonBE services inline** (don't stop at the inter-service arrow) — show their DB/APIGW/SB calls too.
+Follow the target repository's conventions exactly:
+- Participant order: `Client → services and data stores → the gateway → downstream systems`.
+- **1 participant per system**; the gateway is one participant regardless of endpoint count.
+- **Expand each downstream service inline** (don't stop at the inter-service arrow). Show that service's database, gateway, and downstream calls too.
 - Mermaid rules: **English only, no emoji** inside the diagram (`[NEW]/[MOD]/[EXIST]` markers); arrow labels use the real URL **path** (strip domain); label DB ops (QUERY/INSERT/…); every `->>` has a `-->>` except async.
 - New feature → High-Level + Low-Level with the New/Modified legend; existing flow (reverse engineering) → no legend, both levels.
 
@@ -78,11 +78,11 @@ Follow `steering/sequence-diagram-convention.md` exactly:
 
 ## Guardrails & lessons
 
-- **Follow the code, not the doc.** Verify signatures/paths in the real service; docs describe intent (`steering/no-guessing.md`).
+- **Follow the code, not the doc.** Verify signatures/paths in the real service; docs describe intent (the target repository's conventions).
 - **Integration-boundary focus** — internal method calls are not participants; only cross-protocol hops are.
 - **End-to-end expansion is mandatory** — if service A calls service B, document B's internal integration in the same diagram.
 - **Content search can't see git-ignored source** — read files directly.
-- Keep diagram text ASCII/English; Thai breaks Confluence rendering.
+- Keep diagram text ASCII/English; Thai breaks the team wiki rendering.
 
 ## Definition of Done
 
@@ -95,6 +95,6 @@ Follow `steering/sequence-diagram-convention.md` exactly:
 
 ## Quick reference
 
-- Diagram rules: `steering/sequence-diagram-convention.md`.
-- APIGW → SB mapping: `steering/apigw-southbound-mapping.md`.
-- Reverse-engineering method: `steering/reverse-engineer-repo.md`.
+- Diagram rules: the target repository's conventions.
+- Gateway to downstream mapping: the target repository's conventions.
+- Reverse-engineering method: the target repository's conventions.
